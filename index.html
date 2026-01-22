@@ -1,0 +1,3217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- 三星浏览器优化 -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#87CEEB">
+    <title>我的OC创作 - 三星优化版</title>
+    
+    <style>
+        /* ========== 基础样式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(135, 206, 235, 0.3);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        :root {
+            --primary: #87CEEB;
+            --primary-dark: #6ab7d4;
+            --secondary: #a3d5f7;
+            --light: #f0f9ff;
+            --dark: #1e3a5f;
+            --gray: #6c757d;
+            --danger: #ff6b6b;
+            --success: #51cf66;
+            --warning: #ffd43b;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            
+            /* 圆形大小变量 */
+            --circle-size: 70px;
+            --grid-size: 320px;
+            --font-size: 14px;
+        }
+        
+        /* 尺寸类 */
+        .size-small {
+            --circle-size: 60px;
+            --grid-size: 280px;
+            --font-size: 12px;
+        }
+        .size-medium {
+            --circle-size: 70px;
+            --grid-size: 320px;
+            --font-size: 14px;
+        }
+        .size-large {
+            --circle-size: 85px;
+            --grid-size: 380px;
+            --font-size: 16px;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        
+        /* ========== 主屏幕 ========== */
+        .home-container {
+            max-width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+        
+        .app-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .app-subtitle {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* 7个圆形导航 */
+        .diamond-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(5, 1fr);
+            gap: 15px;
+            width: var(--grid-size);
+            height: var(--grid-size);
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        
+        .diamond-item {
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+            border: 3px solid white;
+            width: var(--circle-size);
+            height: var(--circle-size);
+            justify-self: center;
+            align-self: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* 点击反馈 - 三星优化 */
+        .diamond-item:active {
+            transform: scale(0.95);
+            opacity: 0.9;
+        }
+        
+        .diamond-content {
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            font-size: var(--font-size);
+            padding: 5px;
+            pointer-events: none;
+        }
+        
+        /* 圆形位置 */
+        .pos-1 { grid-column: 3; grid-row: 1; }
+        .pos-2 { grid-column: 2; grid-row: 2; }
+        .pos-3 { grid-column: 4; grid-row: 2; }
+        .pos-4 { grid-column: 1; grid-row: 3; }
+        .pos-5 { grid-column: 3; grid-row: 3; }
+        .pos-6 { grid-column: 5; grid-row: 3; }
+        .pos-7 { grid-column: 2; grid-row: 4; }
+        
+        /* ========== 通用组件 ========== */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            -webkit-appearance: none;
+            touch-action: manipulation;
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+            background: var(--primary-dark);
+        }
+        
+        .btn-danger { background: var(--danger); }
+        .btn-success { background: var(--success); }
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+            border: 1px solid #dee2e6;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            -webkit-appearance: none;
+            background: white;
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* ========== 页面容器 ========== */
+        .page-container {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        /* ========== 模态框 ========== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            max-width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            width: 500px;
+        }
+        
+        /* ========== 加载动画 ========== */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(135, 206, 235, 0.3);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        /* ========== 网格布局 ========== */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .character-card, .world-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .character-card:active, .world-card:active {
+            transform: scale(0.98);
+        }
+        
+        .image-preview {
+            width: 100%;
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        /* ========== 标签样式 ========== */
+        .self-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #7d2c2f;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        
+        .oc-tag {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        
+        /* ========== 动画 ========== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ========== 响应式设计 ========== */
+        @media (max-width: 768px) {
+            .diamond-grid { gap: 12px; }
+            .modal-content { width: 90%; }
+            .grid-container { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+        }
+        
+        @media (max-width: 480px) {
+            .app-title { font-size: 24px; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+            .page-header { flex-direction: column; align-items: stretch; }
+        }
+        
+        /* ========== 错误提示 ========== */
+        .error-box {
+            background: #fff5f5;
+            border: 1px solid #ffc9c9;
+            border-radius: var(--radius);
+            padding: 15px;
+            margin: 10px 0;
+            color: #c92a2a;
+            font-size: 14px;
+        }
+        
+        /* ========== 三星优化专用 ========== */
+        .samsung-optimized {
+            /* 专为三星触摸优化的类 */
+        }
+        
+        input, textarea, button, select {
+            font-size: 16px !important;
+        }
+    </style>
+</head>
+<body class="size-medium" onload="OC_APP.init()">
+    <!-- 主屏幕 -->
+    <div id="homePage" class="home-container">
+        <div class="app-header">
+            <h1 class="app-title" id="appTitle">我的OC创作</h1>
+            <p class="app-subtitle">三星优化版 - 44功能全支持</p>
+        </div>
+        
+        <!-- 7个圆形导航 - 使用onclick传统绑定 -->
+        <div class="diamond-grid" id="mainGrid">
+            <div class="diamond-item pos-1" onclick="OC_APP.showPage('characters')">
+                <div class="diamond-content">角色库</div>
+            </div>
+            <div class="diamond-item pos-2" onclick="OC_APP.showPage('worlds')">
+                <div class="diamond-content">世界观</div>
+            </div>
+            <div class="diamond-item pos-3" onclick="OC_APP.showPage('create')">
+                <div class="diamond-content">创作中心</div>
+            </div>
+            <div class="diamond-item pos-4" onclick="OC_APP.showPage('gallery')">
+                <div class="diamond-content">角色绘卷</div>
+            </div>
+            <div class="diamond-item pos-5" onclick="OC_APP.showPage('graph')">
+                <div class="diamond-content">关系图谱</div>
+            </div>
+            <div class="diamond-item pos-6" onclick="OC_APP.showPage('settings')">
+                <div class="diamond-content">设置</div>
+            </div>
+            <div class="diamond-item pos-7" onclick="OC_APP.showPage('help')">
+                <div class="diamond-content">帮助</div>
+            </div>
+        </div>
+        
+        <button class="btn" id="installBtn" style="display:none; margin-top: 20px;" onclick="OC_APP.installPWA()">
+            📱 安装到桌面
+        </button>
+    </div>
+    
+    <!-- 功能页面容器 -->
+    <div id="charactersPage" class="page-container"></div>
+    <div id="worldsPage" class="page-container"></div>
+    <div id="createPage" class="page-container"></div>
+    <div id="galleryPage" class="page-container"></div>
+    <div id="graphPage" class="page-container"></div>
+    <div id="settingsPage" class="page-container"></div>
+    <div id="helpPage" class="page-container"></div>
+    
+    <!-- 全局模态框 -->
+    <div id="globalModal" class="modal" onclick="OC_APP.closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()"></div>
+    </div>
+    
+    <!-- 加载遮罩 -->
+    <div id="loadingOverlay" class="modal" style="display:none; background:rgba(0,0,0,0.7);">
+        <div style="text-align:center; color:white;">
+            <div class="spinner"></div>
+            <p id="loadingText" style="margin-top:15px;">加载中...</p>
+        </div>
+    </div>
+
+    <script>
+    // ============================================
+    // OC创作应用 - 三星浏览器优化版
+    // 完整44功能 + 错误隔离 + onclick传统绑定
+    // ============================================
+
+    var OC_APP = {
+        // 应用配置
+        name: "我的OC创作",
+        version: "2.1.0",
+        themeColor: "#87CEEB",
+        
+        // 应用状态
+        currentPage: 'home',
+        dataStore: null,
+        debugMode: false,
+        initialized: false,
+        
+        // ========== 初始化 ==========
+        init: function() {
+            try {
+                if (this.initialized) return;
+                
+                console.log('🚀 OC应用初始化开始...');
+                
+                // 初始化数据存储
+                this.initDataStore();
+                
+                // 加载设置
+                this.loadSettings();
+                
+                // 初始化PWA
+                this.initPWA();
+                
+                // 设置应用标题
+                var appTitle = localStorage.getItem('oc_app_name');
+                if (appTitle) {
+                    this.name = appTitle;
+                    document.getElementById('appTitle').textContent = appTitle;
+                }
+                
+                this.initialized = true;
+                console.log('✅ OC应用初始化完成');
+                
+                // 三星浏览器优化
+                if ('ontouchstart' in window) {
+                    document.body.classList.add('samsung-optimized');
+                }
+                
+            } catch(e) {
+                this.showError('初始化失败: ' + e.message);
+            }
+        },
+        
+        // ========== 数据存储系统 ==========
+        initDataStore: function() {
+            try {
+                // 初始化数据结构
+                if (!localStorage.getItem('oc_characters')) {
+                    localStorage.setItem('oc_characters', '[]');
+                }
+                if (!localStorage.getItem('oc_worlds')) {
+                    localStorage.setItem('oc_worlds', '[]');
+                }
+                if (!localStorage.getItem('oc_settings')) {
+                    localStorage.setItem('oc_settings', JSON.stringify({
+                        theme: 'light',
+                        installed: false,
+                        circleSize: 'medium'
+                    }));
+                }
+                if (!localStorage.getItem('oc_circle_positions')) {
+                    localStorage.setItem('oc_circle_positions', '{}');
+                }
+                if (!localStorage.getItem('oc_inspirations')) {
+                    localStorage.setItem('oc_inspirations', '[]');
+                }
+                
+                // 数据操作方法
+                this.dataStore = {
+                    getCharacters: function() {
+                        try {
+                            return JSON.parse(localStorage.getItem('oc_characters') || '[]');
+                        } catch(e) {
+                            OC_APP.showError('读取角色数据失败');
+                            return [];
+                        }
+                    },
+                    
+                    saveCharacter: function(character) {
+                        try {
+                            var characters = JSON.parse(localStorage.getItem('oc_characters') || '[]');
+                            var existingIndex = -1;
+                            
+                            for (var i = 0; i < characters.length; i++) {
+                                if (characters[i].id === character.id) {
+                                    existingIndex = i;
+                                    break;
+                                }
+                            }
+                            
+                            if (existingIndex !== -1) {
+                                characters[existingIndex] = character;
+                            } else {
+                                if (!character.id) {
+                                    character.id = 'char_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                                }
+                                if (!character.createdAt) {
+                                    character.createdAt = new Date().toISOString();
+                                }
+                                character.updatedAt = new Date().toISOString();
+                                characters.push(character);
+                            }
+                            
+                            localStorage.setItem('oc_characters', JSON.stringify(characters));
+                            return character;
+                        } catch(e) {
+                            OC_APP.showError('保存角色失败');
+                            return null;
+                        }
+                    },
+                    
+                    deleteCharacter: function(id) {
+                        try {
+                            var characters = JSON.parse(localStorage.getItem('oc_characters') || '[]');
+                            var newCharacters = [];
+                            
+                            for (var i = 0; i < characters.length; i++) {
+                                if (characters[i].id !== id) {
+                                    newCharacters.push(characters[i]);
+                                }
+                            }
+                            
+                            localStorage.setItem('oc_characters', JSON.stringify(newCharacters));
+                            return true;
+                        } catch(e) {
+                            OC_APP.showError('删除角色失败');
+                            return false;
+                        }
+                    },
+                    
+                    getWorlds: function() {
+                        try {
+                            return JSON.parse(localStorage.getItem('oc_worlds') || '[]');
+                        } catch(e) {
+                            OC_APP.showError('读取世界观数据失败');
+                            return [];
+                        }
+                    },
+                    
+                    saveWorld: function(world) {
+                        try {
+                            var worlds = JSON.parse(localStorage.getItem('oc_worlds') || '[]');
+                            var existingIndex = -1;
+                            
+                            for (var i = 0; i < worlds.length; i++) {
+                                if (worlds[i].id === world.id) {
+                                    existingIndex = i;
+                                    break;
+                                }
+                            }
+                            
+                            if (existingIndex !== -1) {
+                                worlds[existingIndex] = world;
+                            } else {
+                                if (!world.id) {
+                                    world.id = 'world_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                                }
+                                if (!world.createdAt) {
+                                    world.createdAt = new Date().toISOString();
+                                }
+                                worlds.push(world);
+                            }
+                            
+                            localStorage.setItem('oc_worlds', JSON.stringify(worlds));
+                            return world;
+                        } catch(e) {
+                            OC_APP.showError('保存世界观失败');
+                            return null;
+                        }
+                    },
+                    
+                    deleteWorld: function(id) {
+                        try {
+                            var worlds = JSON.parse(localStorage.getItem('oc_worlds') || '[]');
+                            var newWorlds = [];
+                            
+                            for (var i = 0; i < worlds.length; i++) {
+                                if (worlds[i].id !== id) {
+                                    newWorlds.push(worlds[i]);
+                                }
+                            }
+                            
+                            localStorage.setItem('oc_worlds', JSON.stringify(newWorlds));
+                            
+                            // 清理关联该世界观的角色
+                            var characters = JSON.parse(localStorage.getItem('oc_characters') || '[]');
+                            for (var j = 0; j < characters.length; j++) {
+                                if (characters[j].worldId === id) {
+                                    characters[j].worldId = null;
+                                    characters[j].worldName = '';
+                                }
+                            }
+                            localStorage.setItem('oc_characters', JSON.stringify(characters));
+                            
+                            return true;
+                        } catch(e) {
+                            OC_APP.showError('删除世界观失败');
+                            return false;
+                        }
+                    },
+                    
+                    getCharactersByWorld: function(worldId) {
+                        try {
+                            var characters = JSON.parse(localStorage.getItem('oc_characters') || '[]');
+                            var result = [];
+                            
+                            for (var i = 0; i < characters.length; i++) {
+                                if (characters[i].worldId === worldId) {
+                                    result.push(characters[i]);
+                                }
+                            }
+                            
+                            return result;
+                        } catch(e) {
+                            OC_APP.showError('获取世界观角色失败');
+                            return [];
+                        }
+                    },
+                    
+                    getSelfSettings: function() {
+                        try {
+                            var characters = JSON.parse(localStorage.getItem('oc_characters') || '[]');
+                            var result = [];
+                            
+                            for (var i = 0; i < characters.length; i++) {
+                                if (characters[i].isSelfSetting === true) {
+                                    result.push(characters[i]);
+                                }
+                            }
+                            
+                            return result;
+                        } catch(e) {
+                            OC_APP.showError('获取自设失败');
+                            return [];
+                        }
+                    },
+                    
+                    getSelfSettingByWorld: function(worldId) {
+                        try {
+                            var characters = JSON.parse(localStorage.getItem('oc_characters') || '[]');
+                            
+                            for (var i = 0; i < characters.length; i++) {
+                                if (characters[i].isSelfSetting === true && characters[i].worldId === worldId) {
+                                    return characters[i];
+                                }
+                            }
+                            
+                            return null;
+                        } catch(e) {
+                            OC_APP.showError('获取世界观自设失败');
+                            return null;
+                        }
+                    },
+                    
+                    getSettings: function() {
+                        try {
+                            return JSON.parse(localStorage.getItem('oc_settings') || '{}');
+                        } catch(e) {
+                            OC_APP.showError('读取设置失败');
+                            return {};
+                        }
+                    },
+                    
+                    saveSettings: function(settings) {
+                        try {
+                            localStorage.setItem('oc_settings', JSON.stringify(settings));
+                            return true;
+                        } catch(e) {
+                            OC_APP.showError('保存设置失败');
+                            return false;
+                        }
+                    },
+                    
+                    exportAllData: function() {
+                        try {
+                            return {
+                                characters: JSON.parse(localStorage.getItem('oc_characters') || '[]'),
+                                worlds: JSON.parse(localStorage.getItem('oc_worlds') || '[]'),
+                                settings: JSON.parse(localStorage.getItem('oc_settings') || '{}'),
+                                circlePositions: JSON.parse(localStorage.getItem('oc_circle_positions') || '{}'),
+                                exportedAt: new Date().toISOString(),
+                                version: OC_APP.version
+                            };
+                        } catch(e) {
+                            OC_APP.showError('导出数据失败');
+                            return null;
+                        }
+                    },
+                    
+                    importData: function(data) {
+                        try {
+                            if (data.characters) {
+                                localStorage.setItem('oc_characters', JSON.stringify(data.characters));
+                            }
+                            if (data.worlds) {
+                                localStorage.setItem('oc_worlds', JSON.stringify(data.worlds));
+                            }
+                            if (data.settings) {
+                                localStorage.setItem('oc_settings', JSON.stringify(data.settings));
+                            }
+                            if (data.circlePositions) {
+                                localStorage.setItem('oc_circle_positions', JSON.stringify(data.circlePositions));
+                            }
+                            return true;
+                        } catch(e) {
+                            OC_APP.showError('导入数据失败');
+                            return false;
+                        }
+                    }
+                };
+                
+                console.log('✅ 数据存储初始化完成');
+            } catch(e) {
+                this.showError('数据存储初始化失败: ' + e.message);
+            }
+        },
+        
+        // ========== 页面管理 ==========
+        showPage: function(page) {
+            try {
+                this.currentPage = page;
+                
+                // 隐藏所有页面
+                var pages = document.querySelectorAll('.page-container');
+                for (var i = 0; i < pages.length; i++) {
+                    pages[i].style.display = 'none';
+                    pages[i].innerHTML = '';
+                }
+                document.getElementById('homePage').style.display = 'none';
+                
+                // 显示目标页面
+                var pageElement = document.getElementById(page + 'Page');
+                if (pageElement) {
+                    pageElement.style.display = 'block';
+                    this.loadPageContent(page);
+                }
+            } catch(e) {
+                this.showError('切换页面失败: ' + e.message);
+            }
+        },
+        
+        loadPageContent: function(page) {
+            try {
+                switch(page) {
+                    case 'characters':
+                        this.loadCharactersPage();
+                        break;
+                    case 'worlds':
+                        this.loadWorldsPage();
+                        break;
+                    case 'create':
+                        this.loadCreatePage();
+                        break;
+                    case 'gallery':
+                        this.loadGalleryPage();
+                        break;
+                    case 'graph':
+                        this.loadGraphPage();
+                        break;
+                    case 'settings':
+                        this.loadSettingsPage();
+                        break;
+                    case 'help':
+                        this.loadHelpPage();
+                        break;
+                    default:
+                        this.showError('未知页面: ' + page);
+                }
+            } catch(e) {
+                this.showError('加载页面内容失败: ' + e.message);
+            }
+        },
+        
+        // ========== 角色库页面 (功能1-10) ==========
+        loadCharactersPage: function() {
+            try {
+                var container = document.getElementById('charactersPage');
+                var characters = this.dataStore.getCharacters();
+                
+                var html = '<div class="page-header">';
+                html += '<button class="btn back-btn" onclick="OC_APP.showPage(\'home\')">← 返回主页</button>';
+                html += '<h2 style="margin:0;">角色库 (' + characters.length + ')</h2>';
+                html += '<button class="btn" onclick="OC_APP.showCreateCharacterForm()">+ 新角色</button>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<input type="text" id="characterSearch" placeholder="搜索角色..." class="form-input" oninput="OC_APP.searchCharacters()">';
+                html += '</div>';
+                
+                html += '<div class="form-group" style="display:flex; gap:10px;">';
+                html += '<button class="btn btn-secondary" onclick="OC_APP.filterCharacters(\'all\')" id="filterAll">全部</button>';
+                html += '<button class="btn btn-secondary" onclick="OC_APP.filterCharacters(\'oc\')" id="filterOC">OC</button>';
+                html += '<button class="btn btn-secondary" onclick="OC_APP.filterCharacters(\'self\')" id="filterSelf">自设</button>';
+                html += '</div>';
+                
+                html += '<div id="charactersList" class="grid-container"></div>';
+                
+                container.innerHTML = html;
+                this.renderCharactersList(characters, 'all');
+            } catch(e) {
+                this.showError('加载角色页面失败: ' + e.message);
+            }
+        },
+        
+        renderCharactersList: function(characters, filter) {
+            try {
+                var container = document.getElementById('charactersList');
+                if (!container) return;
+                
+                // 应用筛选
+                var filteredCharacters = [];
+                if (filter === 'all') {
+                    filteredCharacters = characters;
+                } else if (filter === 'oc') {
+                    for (var i = 0; i < characters.length; i++) {
+                        if (!characters[i].isSelfSetting) {
+                            filteredCharacters.push(characters[i]);
+                        }
+                    }
+                } else if (filter === 'self') {
+                    for (var i = 0; i < characters.length; i++) {
+                        if (characters[i].isSelfSetting === true) {
+                            filteredCharacters.push(characters[i]);
+                        }
+                    }
+                }
+                
+                if (filteredCharacters.length === 0) {
+                    var message = filter === 'all' ? '还没有创建任何角色' :
+                                 filter === 'oc' ? '还没有创建OC角色' : '还没有创建自设';
+                    container.innerHTML = '<div class="card" style="text-align:center; padding:40px; grid-column:1/-1;">' +
+                                         '<p style="color:var(--gray); margin-bottom:20px;">' + message + '</p>' +
+                                         '<button class="btn" onclick="OC_APP.showCreateCharacterForm()">创建' + 
+                                         (filter === 'self' ? '自设' : '角色') + '</button></div>';
+                    return;
+                }
+                
+                var html = '';
+                for (var i = 0; i < filteredCharacters.length; i++) {
+                    var character = filteredCharacters[i];
+                    var coverImage = character.images && character.images.length > 0 ? 
+                        (character.images.find(function(img) { return img.isCover; }) || character.images[0]) : null;
+                    var isSelf = character.isSelfSetting === true;
+                    
+                    html += '<div class="character-card" onclick="OC_APP.showCharacterDetail(\'' + character.id + '\')">';
+                    html += '<div class="image-preview" style="' + 
+                            (coverImage ? 'background-image:url(\'' + coverImage.data + '\')' : '') + '">';
+                    if (!coverImage) {
+                        html += (isSelf ? '⭐' : '👤');
+                    }
+                    html += '</div>';
+                    html += '<div style="padding:12px;">';
+                    html += '<h4 style="margin:0 0 5px 0; font-size:16px; display:flex; align-items:center;">';
+                    html += character.name;
+                    html += isSelf ? '<span class="self-tag">自设</span>' : '<span class="oc-tag">OC</span>';
+                    html += '</h4>';
+                    if (character.worldName) {
+                        html += '<p style="color:var(--gray); font-size:12px; margin:0 0 5px 0;">' + character.worldName + '</p>';
+                    }
+                    if (character.tags && character.tags.length > 0) {
+                        html += '<div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:4px;">';
+                        for (var j = 0; j < Math.min(3, character.tags.length); j++) {
+                            html += '<span style="background:var(--light); color:var(--primary); padding:2px 6px; border-radius:10px; font-size:10px;">' + 
+                                    character.tags[j] + '</span>';
+                        }
+                        html += '</div>';
+                    }
+                    html += '<p style="color:var(--gray); font-size:11px; margin-top:8px;">' + 
+                            new Date(character.updatedAt || character.createdAt).toLocaleDateString('zh-CN') + '</p>';
+                    html += '</div></div>';
+                }
+                
+                container.innerHTML = html;
+            } catch(e) {
+                this.showError('渲染角色列表失败: ' + e.message);
+            }
+        },
+        
+        searchCharacters: function() {
+            try {
+                var searchTerm = document.getElementById('characterSearch').value.toLowerCase();
+                var characters = this.dataStore.getCharacters();
+                var filtered = [];
+                
+                for (var i = 0; i < characters.length; i++) {
+                    var char = characters[i];
+                    if (char.name.toLowerCase().includes(searchTerm) ||
+                        (char.description || '').toLowerCase().includes(searchTerm) ||
+                        (char.tags || []).some(function(tag) { return tag.toLowerCase().includes(searchTerm); })) {
+                        filtered.push(char);
+                    }
+                }
+                
+                var currentFilter = 'all';
+                var filterAll = document.getElementById('filterAll');
+                if (filterAll && !filterAll.classList.contains('btn-secondary')) {
+                    currentFilter = 'all';
+                } else if (document.getElementById('filterOC') && 
+                          !document.getElementById('filterOC').classList.contains('btn-secondary')) {
+                    currentFilter = 'oc';
+                } else if (document.getElementById('filterSelf') && 
+                          !document.getElementById('filterSelf').classList.contains('btn-secondary')) {
+                    currentFilter = 'self';
+                }
+                
+                this.renderCharactersList(filtered, currentFilter);
+            } catch(e) {
+                this.showError('搜索角色失败: ' + e.message);
+            }
+        },
+        
+        filterCharacters: function(filter) {
+            try {
+                var buttons = ['filterAll', 'filterOC', 'filterSelf'];
+                for (var i = 0; i < buttons.length; i++) {
+                    var btn = document.getElementById(buttons[i]);
+                    if (btn) {
+                        if (buttons[i] === 'filter' + filter.charAt(0).toUpperCase() + filter.slice(1)) {
+                            btn.classList.remove('btn-secondary');
+                            btn.classList.add('btn');
+                        } else {
+                            btn.classList.remove('btn');
+                            btn.classList.add('btn-secondary');
+                        }
+                    }
+                }
+                
+                var characters = this.dataStore.getCharacters();
+                this.renderCharactersList(characters, filter);
+            } catch(e) {
+                this.showError('筛选角色失败: ' + e.message);
+            }
+        },
+        
+        showCharacterDetail: function(characterId) {
+            try {
+                var characters = this.dataStore.getCharacters();
+                var character = null;
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].id === characterId) {
+                        character = characters[i];
+                        break;
+                    }
+                }
+                
+                if (!character) {
+                    this.showNotification('找不到该角色');
+                    return;
+                }
+                
+                var worlds = this.dataStore.getWorlds();
+                var world = null;
+                for (var i = 0; i < worlds.length; i++) {
+                    if (worlds[i].id === character.worldId) {
+                        world = worlds[i];
+                        break;
+                    }
+                }
+                
+                var isSelf = character.isSelfSetting === true;
+                var container = document.getElementById('charactersPage');
+                
+                var html = '<div style="margin-bottom:20px;">';
+                html += '<button class="btn back-btn" onclick="OC_APP.loadCharactersPage()">← 返回角色库</button>';
+                html += '</div>';
+                
+                html += '<div class="card">';
+                html += '<div style="display:flex; gap:20px; margin-bottom:20px; flex-wrap:wrap;">';
+                html += '<div style="flex:0 0 150px;">';
+                html += '<div id="characterCover" class="image-preview" style="width:150px; height:150px;">';
+                if (character.images && character.images.length > 0) {
+                    var coverImage = character.images.find(function(img) { return img.isCover; }) || character.images[0];
+                    html += '<div style="width:100%; height:100%; background-image:url(\'' + coverImage.data + '\'); background-size:cover;"></div>';
+                } else {
+                    html += (isSelf ? '⭐' : '👤');
+                }
+                html += '</div>';
+                html += '<div style="margin-top:10px; display:flex; gap:5px;">';
+                html += '<button class="btn" onclick="OC_APP.showEditCharacterForm(\'' + character.id + '\')" style="flex:1;">编辑</button>';
+                html += '<button class="btn btn-danger" onclick="OC_APP.deleteCharacterConfirm(\'' + character.id + '\')" style="flex:1;">删除</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                html += '<div style="flex:1; min-width:200px;">';
+                html += '<h2 style="margin:0 0 10px 0; display:flex; align-items:center;">';
+                html += character.name;
+                if (isSelf) {
+                    html += '<span class="self-tag" style="font-size:14px; padding:4px 12px; margin-left:10px;">自设</span>';
+                }
+                html += '</h2>';
+                
+                if (world) {
+                    html += '<p style="margin:0 0 15px 0; color:var(--gray);">所属世界观: ';
+                    html += '<a href="#" onclick="OC_APP.showWorldDetail(\'' + world.id + '\'); return false;" ';
+                    html += 'style="color:var(--primary); text-decoration:none;">' + world.name + '</a></p>';
+                }
+                
+                if (character.tags && character.tags.length > 0) {
+                    html += '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:15px;">';
+                    for (var i = 0; i < character.tags.length; i++) {
+                        html += '<span style="background:var(--light); color:var(--primary); padding:4px 10px; border-radius:20px; font-size:12px;">' + 
+                                character.tags[i] + '</span>';
+                    }
+                    html += '</div>';
+                }
+                
+                if (character.description) {
+                    html += '<div style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                    html += '<h4 style="margin:0 0 10px 0; font-size:14px;">角色描述</h4>';
+                    html += '<p style="margin:0; line-height:1.6;">' + character.description + '</p>';
+                    html += '</div>';
+                }
+                
+                html += '</div></div>';
+                
+                // 标签页
+                html += '<div style="display:flex; border-bottom:2px solid var(--light); margin-bottom:20px;">';
+                html += '<button class="tab-btn active" onclick="OC_APP.showCharacterTab(\'photos\', \'' + character.id + '\')" ';
+                html += 'style="padding:10px 20px; background:none; border:none; border-bottom:2px solid var(--primary); ';
+                html += 'color:var(--primary); cursor:pointer; font-weight:600;">';
+                html += '照片集 (' + (character.images ? character.images.length : 0) + ')</button>';
+                html += '<button class="tab-btn" onclick="OC_APP.showCharacterTab(\'inspirations\', \'' + character.id + '\')" ';
+                html += 'style="padding:10px 20px; background:none; border:none; color:var(--gray); cursor:pointer;">';
+                html += '灵感记录 (' + (character.inspirations ? character.inspirations.length : 0) + ')</button>';
+                html += '</div>';
+                
+                html += '<div id="characterTabContent"></div>';
+                html += '</div>';
+                
+                container.innerHTML = html;
+                
+                // 默认显示照片标签页
+                this.showCharacterTab('photos', character.id);
+            } catch(e) {
+                this.showError('显示角色详情失败: ' + e.message);
+            }
+        },
+        
+        showCharacterTab: function(tab, characterId) {
+            try {
+                // 更新标签按钮状态
+                var tabBtns = document.querySelectorAll('.tab-btn');
+                for (var i = 0; i < tabBtns.length; i++) {
+                    tabBtns[i].style.borderBottom = 'none';
+                    tabBtns[i].style.color = 'var(--gray)';
+                    tabBtns[i].classList.remove('active');
+                }
+                
+                var activeBtn = document.querySelector('.tab-btn:nth-child(' + 
+                    (tab === 'photos' ? '1' : '2') + ')');
+                if (activeBtn) {
+                    activeBtn.style.borderBottom = '2px solid var(--primary)';
+                    activeBtn.style.color = 'var(--primary)';
+                    activeBtn.classList.add('active');
+                }
+                
+                var container = document.getElementById('characterTabContent');
+                var characters = this.dataStore.getCharacters();
+                var character = null;
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].id === characterId) {
+                        character = characters[i];
+                        break;
+                    }
+                }
+                
+                if (!character) return;
+                
+                if (tab === 'photos') {
+                    var html = '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">';
+                    html += '<h4 style="margin:0;">照片集</h4>';
+                    html += '<button class="btn" onclick="OC_APP.addCharacterPhotos(\'' + characterId + '\')">添加照片</button>';
+                    html += '</div>';
+                    
+                    if (!character.images || character.images.length === 0) {
+                        html += '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--gray);">';
+                        html += '<p style="margin-bottom:15px;">还没有照片</p>';
+                        html += '<button class="btn" onclick="OC_APP.addCharacterPhotos(\'' + characterId + '\')">添加第一张照片</button>';
+                        html += '</div>';
+                    } else {
+                        html += '<div class="grid-container" style="grid-template-columns:repeat(auto-fill, minmax(100px, 1fr));">';
+                        for (var i = 0; i < character.images.length; i++) {
+                            var img = character.images[i];
+                            html += '<div onclick="OC_APP.showPhotoViewer(\'' + characterId + '\', ' + i + ')" ';
+                            html += 'style="aspect-ratio:1; border-radius:8px; overflow:hidden; position:relative; cursor:pointer; ';
+                            html += 'background:url(\'' + img.data + '\') center/cover no-repeat;">';
+                            html += '<div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.7); ';
+                            html += 'color:white; padding:4px 8px; font-size:10px; display:flex; justify-content:space-between;">';
+                            html += '<span>' + (img.type === 'personal' ? '👤' : '👨‍👩‍👧‍👦') + '</span>';
+                            if (img.isCover) html += '<span>⭐</span>';
+                            html += '</div></div>';
+                        }
+                        html += '</div>';
+                    }
+                    
+                    container.innerHTML = html;
+                } else if (tab === 'inspirations') {
+                    this.loadCharacterInspirations(character);
+                }
+            } catch(e) {
+                this.showError('切换标签页失败: ' + e.message);
+            }
+        },
+        
+        // ========== 世界观页面 (功能11-20) ==========
+        loadWorldsPage: function() {
+            try {
+                var container = document.getElementById('worldsPage');
+                var worlds = this.dataStore.getWorlds();
+                
+                var html = '<div class="page-header">';
+                html += '<button class="btn back-btn" onclick="OC_APP.showPage(\'home\')">← 返回主页</button>';
+                html += '<h2 style="margin:0;">世界观 (' + worlds.length + ')</h2>';
+                html += '<button class="btn" onclick="OC_APP.showCreateWorldForm()">+ 新世界观</button>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<input type="text" id="worldSearch" placeholder="搜索世界观..." class="form-input" oninput="OC_APP.searchWorlds()">';
+                html += '</div>';
+                
+                html += '<div id="worldsList" class="grid-container"></div>';
+                
+                container.innerHTML = html;
+                this.renderWorldsList(worlds);
+            } catch(e) {
+                this.showError('加载世界观页面失败: ' + e.message);
+            }
+        },
+        
+        renderWorldsList: function(worlds) {
+            try {
+                var container = document.getElementById('worldsList');
+                if (!container) return;
+                
+                if (worlds.length === 0) {
+                    container.innerHTML = '<div class="card" style="text-align:center; padding:40px; grid-column:1/-1;">' +
+                                         '<p style="color:var(--gray); margin-bottom:20px;">还没有创建任何世界观</p>' +
+                                         '<button class="btn" onclick="OC_APP.showCreateWorldForm()">创建第一个世界观</button></div>';
+                    return;
+                }
+                
+                var html = '';
+                for (var i = 0; i < worlds.length; i++) {
+                    var world = worlds[i];
+                    var characters = this.dataStore.getCharactersByWorld(world.id);
+                    var selfSetting = this.dataStore.getSelfSettingByWorld(world.id);
+                    
+                    html += '<div class="world-card" onclick="OC_APP.showWorldDetail(\'' + world.id + '\')">';
+                    html += '<div class="image-preview" style="' + 
+                            (world.coverImage ? 'background-image:url(\'' + world.coverImage + '\')' : '') + '">';
+                    if (!world.coverImage) {
+                        html += '🌍';
+                    }
+                    html += '</div>';
+                    html += '<div style="padding:12px;">';
+                    html += '<h4 style="margin:0 0 5px 0; font-size:16px;">' + world.name + '</h4>';
+                    html += '<p style="color:var(--gray); font-size:12px; margin:0 0 8px 0;">';
+                    html += (selfSetting ? '⭐ ' + selfSetting.name : '👤 无自设') + ' · 👥 ' + characters.length + '角色';
+                    html += '</p>';
+                    if (world.tags && world.tags.length > 0) {
+                        html += '<div style="margin-top:5px;">';
+                        for (var j = 0; j < Math.min(2, world.tags.length); j++) {
+                            html += '<span style="background:var(--light); color:var(--primary); padding:2px 6px; border-radius:10px; font-size:10px;">' + 
+                                    world.tags[j] + '</span>';
+                        }
+                        html += '</div>';
+                    }
+                    html += '</div></div>';
+                }
+                
+                container.innerHTML = html;
+            } catch(e) {
+                this.showError('渲染世界观列表失败: ' + e.message);
+            }
+        },
+        
+        searchWorlds: function() {
+            try {
+                var searchTerm = document.getElementById('worldSearch').value.toLowerCase();
+                var worlds = this.dataStore.getWorlds();
+                var filtered = [];
+                
+                for (var i = 0; i < worlds.length; i++) {
+                    var world = worlds[i];
+                    if (world.name.toLowerCase().includes(searchTerm) ||
+                        (world.description || '').toLowerCase().includes(searchTerm)) {
+                        filtered.push(world);
+                    }
+                }
+                
+                this.renderWorldsList(filtered);
+            } catch(e) {
+                this.showError('搜索世界观失败: ' + e.message);
+            }
+        },
+        
+        showWorldDetail: function(worldId) {
+            try {
+                var worlds = this.dataStore.getWorlds();
+                var world = null;
+                for (var i = 0; i < worlds.length; i++) {
+                    if (worlds[i].id === worldId) {
+                        world = worlds[i];
+                        break;
+                    }
+                }
+                
+                if (!world) {
+                    this.showNotification('找不到该世界观');
+                    return;
+                }
+                
+                var characters = this.dataStore.getCharactersByWorld(worldId);
+                var selfSetting = this.dataStore.getSelfSettingByWorld(worldId);
+                var container = document.getElementById('worldsPage');
+                
+                var html = '<div style="margin-bottom:20px;">';
+                html += '<button class="btn back-btn" onclick="OC_APP.loadWorldsPage()">← 返回世界观</button>';
+                html += '</div>';
+                
+                html += '<div class="card">';
+                html += '<div style="display:flex; gap:20px; margin-bottom:20px; flex-wrap:wrap;">';
+                html += '<div style="flex:0 0 150px;">';
+                html += '<div id="worldCover" class="image-preview" style="width:150px; height:150px;">';
+                if (world.coverImage) {
+                    html += '<div style="width:100%; height:100%; background-image:url(\'' + world.coverImage + '\'); background-size:cover;"></div>';
+                } else {
+                    html += '🌍';
+                }
+                html += '</div>';
+                html += '<div style="margin-top:10px; display:flex; gap:5px;">';
+                html += '<button class="btn" onclick="OC_APP.showEditWorldForm(\'' + world.id + '\')" style="flex:1;">编辑</button>';
+                html += '<button class="btn btn-danger" onclick="OC_APP.deleteWorldConfirm(\'' + world.id + '\')" style="flex:1;">删除</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                html += '<div style="flex:1; min-width:200px;">';
+                html += '<h2 style="margin:0 0 10px 0;">' + world.name + '</h2>';
+                html += '<p style="color:var(--gray); margin:0 0 15px 0;">';
+                html += '创建于 ' + new Date(world.createdAt).toLocaleDateString('zh-CN') + ' · 包含 ' + 
+                        characters.length + ' 个角色';
+                if (selfSetting) {
+                    html += ' · 自设: ' + selfSetting.name;
+                }
+                html += '</p>';
+                
+                if (world.tags && world.tags.length > 0) {
+                    html += '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:15px;">';
+                    for (var i = 0; i < world.tags.length; i++) {
+                        html += '<span style="background:var(--light); color:var(--primary); padding:4px 10px; border-radius:20px; font-size:12px;">' + 
+                                world.tags[i] + '</span>';
+                    }
+                    html += '</div>';
+                }
+                
+                if (world.description) {
+                    html += '<div style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                    html += '<h4 style="margin:0 0 10px 0; font-size:14px;">世界观描述</h4>';
+                    html += '<p style="margin:0; line-height:1.6;">' + world.description + '</p>';
+                    html += '</div>';
+                }
+                html += '</div></div>';
+                
+                html += '<div style="margin-top:30px;">';
+                html += '<h3 style="margin:0 0 15px 0; display:flex; justify-content:space-between; align-items:center;">';
+                html += '<span>👥 相关角色 (' + characters.length + ')</span>';
+                html += '<button class="btn" onclick="OC_APP.showCreateCharacterForm(\'' + world.id + '\')">+ 添加角色</button>';
+                html += '</h3>';
+                
+                if (characters.length > 0) {
+                    html += '<div id="worldCharacters" class="grid-container" style="grid-template-columns:repeat(auto-fill, minmax(120px, 1fr));"></div>';
+                } else {
+                    html += '<div style="text-align:center; padding:40px; color:var(--gray);">';
+                    html += '<p>这个世界观还没有角色</p>';
+                    html += '<button class="btn" onclick="OC_APP.showCreateCharacterForm(\'' + world.id + '\')">创建第一个角色</button>';
+                    html += '</div>';
+                }
+                
+                html += '</div></div>';
+                
+                container.innerHTML = html;
+                
+                // 渲染角色卡片
+                if (characters.length > 0) {
+                    this.renderWorldCharacters(characters);
+                }
+            } catch(e) {
+                this.showError('显示世界观详情失败: ' + e.message);
+            }
+        },
+        
+        renderWorldCharacters: function(characters) {
+            try {
+                var container = document.getElementById('worldCharacters');
+                if (!container) return;
+                
+                var html = '';
+                for (var i = 0; i < characters.length; i++) {
+                    var character = characters[i];
+                    var coverImage = character.images && character.images.length > 0 ? 
+                        (character.images.find(function(img) { return img.isCover; }) || character.images[0]) : null;
+                    var isSelf = character.isSelfSetting === true;
+                    
+                    html += '<div class="character-card" onclick="OC_APP.showCharacterDetail(\'' + character.id + '\')">';
+                    html += '<div class="image-preview" style="' + 
+                            (coverImage ? 'background-image:url(\'' + coverImage.data + '\')' : '') + '">';
+                    if (!coverImage) {
+                        html += (isSelf ? '⭐' : '👤');
+                    }
+                    html += '</div>';
+                    html += '<div style="padding:10px;">';
+                    html += '<h4 style="margin:0; font-size:14px; display:flex; align-items:center;">';
+                    html += character.name;
+                    if (isSelf) {
+                        html += '<span class="self-tag" style="font-size:9px; padding:1px 4px; margin-left:4px;">自</span>';
+                    }
+                    html += '</h4>';
+                    html += '</div></div>';
+                }
+                
+                container.innerHTML = html;
+            } catch(e) {
+                this.showError('渲染世界观角色失败: ' + e.message);
+            }
+        },
+        
+        // ========== 创作中心页面 (功能21-25) ==========
+        loadCreatePage: function() {
+            try {
+                var container = document.getElementById('createPage');
+                
+                var html = '<div class="page-header">';
+                html += '<button class="btn back-btn" onclick="OC_APP.showPage(\'home\')">← 返回主页</button>';
+                html += '<h2 style="margin:0;">创作中心</h2>';
+                html += '</div>';
+                
+                html += '<div class="card">';
+                html += '<p style="color:var(--gray); margin-bottom:30px;">选择要创建的内容类型</p>';
+                
+                html += '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px; margin-bottom:40px;">';
+                html += '<div onclick="OC_APP.showCreateCharacterForm()" style="background:white; border:2px solid var(--light); ';
+                html += 'border-radius:var(--radius); padding:25px; text-align:center; cursor:pointer; transition:all 0.3s;" ';
+                html += 'onmouseenter="this.style.transform=\'translateY(-5px)\'; this.style.boxShadow=\'var(--shadow)\'; this.style.borderColor=\'var(--primary)\';" ';
+                html += 'onmouseleave="this.style.transform=\'none\'; this.style.boxShadow=\'none\'; this.style.borderColor=\'var(--light)\';">';
+                html += '<div style="font-size:48px; color:var(--primary); margin-bottom:15px;">👤</div>';
+                html += '<h3 style="margin:0 0 10px 0; color:var(--dark);">创建角色</h3>';
+                html += '<p style="color:var(--gray); margin:0; font-size:14px;">创建OC角色或自设</p>';
+                html += '</div>';
+                
+                html += '<div onclick="OC_APP.showCreateWorldForm()" style="background:white; border:2px solid var(--light); ';
+                html += 'border-radius:var(--radius); padding:25px; text-align:center; cursor:pointer; transition:all 0.3s;" ';
+                html += 'onmouseenter="this.style.transform=\'translateY(-5px)\'; this.style.boxShadow=\'var(--shadow)\'; this.style.borderColor=\'var(--primary)\';" ';
+                html += 'onmouseleave="this.style.transform=\'none\'; this.style.boxShadow=\'none\'; this.style.borderColor=\'var(--light)\';">';
+                html += '<div style="font-size:48px; color:var(--primary); margin-bottom:15px;">🌍</div>';
+                html += '<h3 style="margin:0 0 10px 0; color:var(--dark);">创建世界观</h3>';
+                html += '<p style="color:var(--gray); margin:0; font-size:14px;">构建世界设定</p>';
+                html += '</div>';
+                
+                html += '<div onclick="OC_APP.showCreateInspiration()" style="background:white; border:2px solid var(--light); ';
+                html += 'border-radius:var(--radius); padding:25px; text-align:center; cursor:pointer; transition:all 0.3s;" ';
+                html += 'onmouseenter="this.style.transform=\'translateY(-5px)\'; this.style.boxShadow=\'var(--shadow)\'; this.style.borderColor=\'var(--primary)\';" ';
+                html += 'onmouseleave="this.style.transform=\'none\'; this.style.boxShadow=\'none\'; this.style.borderColor=\'var(--light)\';">';
+                html += '<div style="font-size:48px; color:var(--primary); margin-bottom:15px;">💡</div>';
+                html += '<h3 style="margin:0 0 10px 0; color:var(--dark);">记录灵感</h3>';
+                html += '<p style="color:var(--gray); margin:0; font-size:14px;">记录创作灵感</p>';
+                html += '</div>';
+                html += '</div>';
+                
+                html += '<h3 style="margin:0 0 15px 0;">最近创作</h3>';
+                html += '<div id="recentCreations"></div>';
+                html += '</div>';
+                
+                container.innerHTML = html;
+                this.loadRecentCreations();
+            } catch(e) {
+                this.showError('加载创作中心失败: ' + e.message);
+            }
+        },
+        
+        loadRecentCreations: function() {
+            try {
+                var characters = this.dataStore.getCharacters();
+                var worlds = this.dataStore.getWorlds();
+                
+                var allCreations = [];
+                for (var i = 0; i < characters.length; i++) {
+                    allCreations.push({
+                        type: 'character',
+                        data: characters[i]
+                    });
+                }
+                for (var i = 0; i < worlds.length; i++) {
+                    allCreations.push({
+                        type: 'world',
+                        data: worlds[i]
+                    });
+                }
+                
+                // 按创建时间排序
+                allCreations.sort(function(a, b) {
+                    return new Date(b.data.createdAt) - new Date(a.data.createdAt);
+                });
+                
+                allCreations = allCreations.slice(0, 6);
+                var container = document.getElementById('recentCreations');
+                
+                if (allCreations.length === 0) {
+                    container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--gray);">还没有任何创作记录</div>';
+                    return;
+                }
+                
+                var html = '<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:15px;">';
+                for (var i = 0; i < allCreations.length; i++) {
+                    var item = allCreations[i];
+                    var bgColor = item.type === 'character' ? 
+                        (item.data.isSelfSetting ? '#ff9a9e' : 'var(--primary)') : 'var(--success)';
+                    var icon = item.type === 'character' ? 
+                        (item.data.isSelfSetting ? '⭐' : '👤') : '🌍';
+                    
+                    html += '<div onclick="OC_APP.' + 
+                            (item.type === 'character' ? 'showCharacterDetail(\'' + item.data.id + '\')' : 
+                            'showWorldDetail(\'' + item.data.id + '\')') + '" ';
+                    html += 'style="background:white; border-radius:8px; padding:12px; box-shadow:0 2px 8px rgba(0,0,0,0.1); ';
+                    html += 'cursor:pointer; border-left:4px solid ' + bgColor + ';">';
+                    html += '<div style="display:flex; align-items:center; gap:10px;">';
+                    html += '<div style="width:40px; height:40px; border-radius:50%; background:' + bgColor + '; ';
+                    html += 'display:flex; align-items:center; justify-content:center; color:white; font-size:18px;">' + icon + '</div>';
+                    html += '<div style="flex:1;">';
+                    html += '<h4 style="margin:0; font-size:14px;">' + item.data.name + '</h4>';
+                    html += '<p style="margin:4px 0 0 0; color:var(--gray); font-size:11px;">';
+                    html += (item.type === 'character' ? (item.data.isSelfSetting ? '自设' : '角色') : '世界观') + ' · ';
+                    html += new Date(item.data.createdAt).toLocaleDateString('zh-CN');
+                    html += '</p>';
+                    html += '</div></div></div>';
+                }
+                html += '</div>';
+                
+                container.innerHTML = html;
+            } catch(e) {
+                this.showError('加载最近创作失败: ' + e.message);
+            }
+        },
+        
+        // ========== 角色绘卷页面 (功能26-30) ==========
+        loadGalleryPage: function() {
+            try {
+                var characters = this.dataStore.getCharacters();
+                var allImages = [];
+                
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].images && characters[i].images.length > 0) {
+                        for (var j = 0; j < characters[i].images.length; j++) {
+                            allImages.push({
+                                image: characters[i].images[j],
+                                characterId: characters[i].id,
+                                characterName: characters[i].name,
+                                isSelfSetting: characters[i].isSelfSetting
+                            });
+                        }
+                    }
+                }
+                
+                var container = document.getElementById('galleryPage');
+                
+                var html = '<div class="page-header">';
+                html += '<button class="btn back-btn" onclick="OC_APP.showPage(\'home\')">← 返回主页</button>';
+                html += '<h2 style="margin:0;">角色绘卷</h2>';
+                html += '<span style="color:var(--gray);">' + allImages.length + ' 张图片</span>';
+                html += '</div>';
+                
+                html += '<div class="card">';
+                if (allImages.length > 0) {
+                    html += '<div id="galleryGrid" class="grid-container" style="grid-template-columns:repeat(auto-fill, minmax(120px, 1fr));"></div>';
+                } else {
+                    html += '<div style="text-align:center; padding:60px 20px; color:var(--gray);">';
+                    html += '<div style="font-size:64px; margin-bottom:20px;">🖼️</div>';
+                    html += '<h3 style="margin:0 0 15px 0;">还没有任何图片</h3>';
+                    html += '<p style="margin-bottom:25px;">创建角色并上传图片后，这里会显示所有图片</p>';
+                    html += '<button class="btn" onclick="OC_APP.showCreateCharacterForm()">创建第一个角色</button>';
+                    html += '</div>';
+                }
+                html += '</div>';
+                
+                container.innerHTML = html;
+                
+                if (allImages.length > 0) {
+                    this.renderGalleryGrid(allImages);
+                }
+            } catch(e) {
+                this.showError('加载绘卷页面失败: ' + e.message);
+            }
+        },
+        
+        renderGalleryGrid: function(images) {
+            try {
+                var container = document.getElementById('galleryGrid');
+                if (!container) return;
+                
+                var html = '';
+                for (var i = 0; i < images.length; i++) {
+                    var img = images[i];
+                    html += '<div onclick="OC_APP.showGalleryPhoto(' + i + ')" ';
+                    html += 'style="aspect-ratio:1; border-radius:8px; overflow:hidden; position:relative; ';
+                    html += 'cursor:pointer; background:url(\'' + img.image.data + '\') center/cover no-repeat;">';
+                    html += '<div style="position:absolute; bottom:0; left:0; right:0; ';
+                    html += 'background:linear-gradient(transparent, rgba(0,0,0,0.7)); color:white; padding:8px; font-size:11px;">';
+                    html += '<div style="font-weight:600; display:flex; justify-content:space-between;">';
+                    html += '<span>' + img.characterName + '</span>';
+                    if (img.isSelfSetting) html += '<span style="font-size:10px;">⭐</span>';
+                    html += '</div></div></div>';
+                }
+                
+                container.innerHTML = html;
+                
+                // 保存全局图片数据
+                window.galleryImages = images;
+            } catch(e) {
+                this.showError('渲染绘卷网格失败: ' + e.message);
+            }
+        },
+        
+        showGalleryPhoto: function(index) {
+            try {
+                if (!window.galleryImages || !window.galleryImages[index]) return;
+                
+                var img = window.galleryImages[index];
+                var characters = this.dataStore.getCharacters();
+                var character = null;
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].id === img.characterId) {
+                        character = characters[i];
+                        break;
+                    }
+                }
+                
+                if (!character || !character.images) return;
+                
+                var imageIndex = -1;
+                for (var i = 0; i < character.images.length; i++) {
+                    if (character.images[i].data === img.image.data) {
+                        imageIndex = i;
+                        break;
+                    }
+                }
+                
+                if (imageIndex !== -1) {
+                    this.showPhotoViewer(character.id, imageIndex);
+                }
+            } catch(e) {
+                this.showError('显示画廊照片失败: ' + e.message);
+            }
+        },
+        
+        // ========== 关系图谱页面 (功能31-35) ==========
+        loadGraphPage: function() {
+            try {
+                var characters = this.dataStore.getCharacters();
+                var container = document.getElementById('graphPage');
+                
+                var html = '<div class="page-header">';
+                html += '<button class="btn back-btn" onclick="OC_APP.showPage(\'home\')">← 返回主页</button>';
+                html += '<h2 style="margin:0;">关系图谱</h2>';
+                html += '</div>';
+                
+                html += '<div class="card">';
+                if (characters.length > 1) {
+                    html += '<div id="graphCanvas" class="graph-container" style="width:100%; height:500px; ';
+                    html += 'border:2px solid var(--light); border-radius:var(--radius); background:white; ';
+                    html += 'overflow:auto; position:relative; display:flex; align-items:center; justify-content:center;">';
+                    html += '<p style="color:var(--gray);">关系图谱生成中...</p>';
+                    html += '</div>';
+                    
+                    html += '<div style="display:flex; gap:15px; flex-wrap:wrap; margin-top:20px;">';
+                    html += '<div style="flex:1; min-width:200px;">';
+                    html += '<h4 style="margin:0 0 10px 0;">统计信息</h4>';
+                    html += '<div id="graphStats" style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                    html += '等待生成...';
+                    html += '</div>';
+                    html += '</div>';
+                    
+                    html += '<div style="flex:1; min-width:200px;">';
+                    html += '<h4 style="margin:0 0 10px 0;">图例</h4>';
+                    html += '<div style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                    html += '<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">';
+                    html += '<div style="width:20px; height:20px; border-radius:50%; background:var(--primary);"></div>';
+                    html += '<span style="font-size:14px;">OC角色</span>';
+                    html += '</div>';
+                    html += '<div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">';
+                    html += '<div style="width:20px; height:20px; border-radius:50%; background:#ff9a9e;"></div>';
+                    html += '<span style="font-size:14px;">自设</span>';
+                    html += '</div>';
+                    html += '<div style="display:flex; align-items:center; gap:8px;">';
+                    html += '<div style="width:20px; height:2px; background:var(--primary);"></div>';
+                    html += '<span style="font-size:14px;">关系连接</span>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                } else {
+                    html += '<div style="text-align:center; padding:60px 20px; color:var(--gray);">';
+                    html += '<div style="font-size:64px; margin-bottom:20px;">🕸️</div>';
+                    html += '<h3 style="margin:0 0 15px 0;">需要至少2个角色才能生成关系图谱</h3>';
+                    html += '<button class="btn" onclick="OC_APP.showCreateCharacterForm()">创建新角色</button>';
+                    html += '</div>';
+                }
+                html += '</div>';
+                
+                container.innerHTML = html;
+                
+                if (characters.length > 1) {
+                    setTimeout(function() {
+                        OC_APP.generateRelationshipGraph();
+                    }, 100);
+                }
+            } catch(e) {
+                this.showError('加载关系图谱失败: ' + e.message);
+            }
+        },
+        
+        generateRelationshipGraph: function() {
+            try {
+                var characters = this.dataStore.getCharacters();
+                var worlds = this.dataStore.getWorlds();
+                
+                if (characters.length < 2) return;
+                
+                var canvas = document.getElementById('graphCanvas');
+                if (!canvas) return;
+                
+                canvas.innerHTML = '';
+                
+                // 创建SVG
+                var svgNS = "http://www.w3.org/2000/svg";
+                var svg = document.createElementNS(svgNS, "svg");
+                var width = canvas.clientWidth || 600;
+                var height = canvas.clientHeight || 400;
+                
+                svg.setAttribute("width", width);
+                svg.setAttribute("height", height);
+                svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+                
+                // 简单布局：圆形排列
+                var centerX = width / 2;
+                var centerY = height / 2;
+                var radius = Math.min(centerX, centerY) - 80;
+                
+                // 按世界观分组
+                var worldGroups = {};
+                for (var i = 0; i < worlds.length; i++) {
+                    var worldChars = this.dataStore.getCharactersByWorld(worlds[i].id);
+                    if (worldChars.length > 0) {
+                        worldGroups[worlds[i].id] = {
+                            name: worlds[i].name,
+                            characters: worldChars
+                        };
+                    }
+                }
+                
+                // 独立角色
+                var independentChars = [];
+                for (var i = 0; i < characters.length; i++) {
+                    if (!characters[i].worldId) {
+                        independentChars.push(characters[i]);
+                    }
+                }
+                if (independentChars.length > 0) {
+                    worldGroups['independent'] = {
+                        name: '独立角色',
+                        characters: independentChars
+                    };
+                }
+                
+                // 绘制组
+                var groupKeys = Object.keys(worldGroups);
+                var groupCount = groupKeys.length;
+                var angle = 0;
+                var angleStep = (2 * Math.PI) / groupCount;
+                
+                for (var i = 0; i < groupKeys.length; i++) {
+                    var groupId = groupKeys[i];
+                    var group = worldGroups[groupId];
+                    var groupX = centerX + radius * Math.cos(angle);
+                    var groupY = centerY + radius * Math.sin(angle);
+                    
+                    // 组背景圆
+                    var groupBg = document.createElementNS(svgNS, "circle");
+                    groupBg.setAttribute("cx", groupX);
+                    groupBg.setAttribute("cy", groupY);
+                    groupBg.setAttribute("r", Math.max(40, group.characters.length * 15));
+                    groupBg.setAttribute("fill", "rgba(81, 207, 102, 0.1)");
+                    groupBg.setAttribute("stroke", "var(--success)");
+                    groupBg.setAttribute("stroke-width", "1");
+                    groupBg.setAttribute("stroke-dasharray", "5,5");
+                    svg.appendChild(groupBg);
+                    
+                    // 组标签
+                    var groupText = document.createElementNS(svgNS, "text");
+                    groupText.setAttribute("x", groupX);
+                    groupText.setAttribute("y", groupY - Math.max(40, group.characters.length * 15) - 10);
+                    groupText.setAttribute("text-anchor", "middle");
+                    groupText.setAttribute("font-size", "12");
+                    groupText.setAttribute("fill", "var(--dark)");
+                    groupText.textContent = group.name;
+                    svg.appendChild(groupText);
+                    
+                    // 绘制角色
+                    var charCount = group.characters.length;
+                    var charRadius = Math.min(30, Math.max(40, group.characters.length * 15) / 2);
+                    var charAngle = 0;
+                    var charAngleStep = (2 * Math.PI) / charCount;
+                    
+                    for (var j = 0; j < group.characters.length; j++) {
+                        var character = group.characters[j];
+                        var charX = groupX + charRadius * Math.cos(charAngle);
+                        var charY = groupY + charRadius * Math.sin(charAngle);
+                        
+                        // 角色节点
+                        var charCircle = document.createElementNS(svgNS, "circle");
+                        charCircle.setAttribute("cx", charX);
+                        charCircle.setAttribute("cy", charY);
+                        charCircle.setAttribute("r", "15");
+                        charCircle.setAttribute("fill", character.isSelfSetting ? "#ff9a9e" : "var(--primary)");
+                        charCircle.setAttribute("stroke", "white");
+                        charCircle.setAttribute("stroke-width", "2");
+                        charCircle.setAttribute("data-id", character.id);
+                        charCircle.classList.add("graph-node");
+                        svg.appendChild(charCircle);
+                        
+                        // 角色名字
+                        var charText = document.createElementNS(svgNS, "text");
+                        charText.setAttribute("x", charX);
+                        charText.setAttribute("y", charY + 30);
+                        charText.setAttribute("text-anchor", "middle");
+                        charText.setAttribute("font-size", "10");
+                        charText.setAttribute("fill", "var(--dark)");
+                        charText.textContent = character.name.length > 6 ? 
+                            character.name.substring(0, 6) + "..." : character.name;
+                        svg.appendChild(charText);
+                        
+                        // 点击事件
+                        charCircle.onclick = (function(charId) {
+                            return function() {
+                                OC_APP.showCharacterDetail(charId);
+                            };
+                        })(character.id);
+                        
+                        // 存储坐标
+                        character.graphX = charX;
+                        character.graphY = charY;
+                        
+                        charAngle += charAngleStep;
+                    }
+                    
+                    angle += angleStep;
+                }
+                
+                // 连接同一世界观的角色
+                for (var i = 0; i < characters.length; i++) {
+                    for (var j = i + 1; j < characters.length; j++) {
+                        var char1 = characters[i];
+                        var char2 = characters[j];
+                        
+                        if (char1.worldId && char1.worldId === char2.worldId && 
+                            char1.graphX && char1.graphY && char2.graphX && char2.graphY) {
+                            
+                            var distance = Math.sqrt(
+                                Math.pow(char1.graphX - char2.graphX, 2) + 
+                                Math.pow(char1.graphY - char2.graphY, 2)
+                            );
+                            
+                            if (distance < 150) {
+                                var line = document.createElementNS(svgNS, "line");
+                                line.setAttribute("x1", char1.graphX);
+                                line.setAttribute("y1", char1.graphY);
+                                line.setAttribute("x2", char2.graphX);
+                                line.setAttribute("y2", char2.graphY);
+                                line.setAttribute("stroke", "var(--primary)");
+                                line.setAttribute("stroke-width", "1");
+                                line.setAttribute("stroke-opacity", "0.3");
+                                line.setAttribute("stroke-dasharray", "3,3");
+                                svg.insertBefore(line, svg.firstChild);
+                            }
+                        }
+                    }
+                }
+                
+                canvas.appendChild(svg);
+                
+                // 更新统计信息
+                this.updateGraphStats(characters, worlds);
+            } catch(e) {
+                this.showError('生成关系图谱失败: ' + e.message);
+            }
+        },
+        
+        updateGraphStats: function(characters, worlds) {
+            try {
+                var container = document.getElementById('graphStats');
+                if (!container) return;
+                
+                var ocCount = 0;
+                var selfCount = 0;
+                var charsWithWorld = 0;
+                
+                for (var i = 0; i < characters.length; i++) {
+                    if (!characters[i].isSelfSetting) {
+                        ocCount++;
+                    } else {
+                        selfCount++;
+                    }
+                    if (characters[i].worldId) {
+                        charsWithWorld++;
+                    }
+                }
+                
+                var independentChars = characters.length - charsWithWorld;
+                
+                var html = '<div style="margin-bottom:8px;">';
+                html += '<span style="color:var(--gray);">总角色数：</span>';
+                html += '<span style="font-weight:600;">' + characters.length + '</span>';
+                html += '</div>';
+                html += '<div style="margin-bottom:8px;">';
+                html += '<span style="color:var(--gray);">OC角色：</span>';
+                html += '<span style="font-weight:600;">' + ocCount + '</span>';
+                html += '</div>';
+                html += '<div style="margin-bottom:8px;">';
+                html += '<span style="color:var(--gray);">自设：</span>';
+                html += '<span style="font-weight:600;">' + selfCount + '</span>';
+                html += '</div>';
+                html += '<div style="margin-bottom:8px;">';
+                html += '<span style="color:var(--gray);">世界观数量：</span>';
+                html += '<span style="font-weight:600;">' + worlds.length + '</span>';
+                html += '</div>';
+                
+                container.innerHTML = html;
+            } catch(e) {
+                this.showError('更新图谱统计失败: ' + e.message);
+            }
+        },
+        
+        // ========== 设置页面 (功能36-44) ==========
+        loadSettingsPage: function() {
+            try {
+                var container = document.getElementById('settingsPage');
+                var settings = this.dataStore.getSettings();
+                var savedSize = settings.circleSize || 'medium';
+                var characters = this.dataStore.getCharacters();
+                var worlds = this.dataStore.getWorlds();
+                
+                var html = '<div class="page-header">';
+                html += '<button class="btn back-btn" onclick="OC_APP.showPage(\'home\')">← 返回主页</button>';
+                html += '<h2 style="margin:0;">设置</h2>';
+                html += '</div>';
+                
+                // 圆形大小调节
+                html += '<div class="card" style="margin-bottom:20px;">';
+                html += '<h3 style="margin:0 0 15px 0;">📐 圆形大小调节</h3>';
+                html += '<p style="color:var(--gray); margin-bottom:15px;">选择适合你的圆形大小</p>';
+                html += '<div style="display:flex; gap:15px; margin-top:15px;">';
+                html += '<div onclick="OC_APP.setCircleSize(\'small\')" ';
+                html += 'class="size-option ' + (savedSize === 'small' ? 'active' : '') + '" ';
+                html += 'style="flex:1; text-align:center; padding:15px; border:2px solid var(--light); ';
+                html += 'border-radius:var(--radius); cursor:pointer;">';
+                html += '<div style="font-size:24px; margin-bottom:10px;">●</div>';
+                html += '<div>小尺寸</div>';
+                html += '<div style="font-size:12px; color:var(--gray); margin-top:5px;">紧凑布局</div>';
+                html += '</div>';
+                
+                html += '<div onclick="OC_APP.setCircleSize(\'medium\')" ';
+                html += 'class="size-option ' + (savedSize === 'medium' ? 'active' : '') + '" ';
+                html += 'style="flex:1; text-align:center; padding:15px; border:2px solid var(--light); ';
+                html += 'border-radius:var(--radius); cursor:pointer;">';
+                html += '<div style="font-size:32px; margin-bottom:10px;">●</div>';
+                html += '<div>中尺寸</div>';
+                html += '<div style="font-size:12px; color:var(--gray); margin-top:5px;">默认推荐</div>';
+                html += '</div>';
+                
+                html += '<div onclick="OC_APP.setCircleSize(\'large\')" ';
+                html += 'class="size-option ' + (savedSize === 'large' ? 'active' : '') + '" ';
+                html += 'style="flex:1; text-align:center; padding:15px; border:2px solid var(--light); ';
+                html += 'border-radius:var(--radius); cursor:pointer;">';
+                html += '<div style="font-size:40px; margin-bottom:10px;">●</div>';
+                html += '<div>大尺寸</div>';
+                html += '<div style="font-size:12px; color:var(--gray); margin-top:5px;">清晰易读</div>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 主屏幕布局
+                html += '<div class="card" style="margin-bottom:20px;">';
+                html += '<h3 style="margin:0 0 15px 0;">🎯 主屏幕布局</h3>';
+                html += '<div style="margin-top:15px;">';
+                html += '<p style="color:var(--gray); margin-bottom:10px;">长按圆形图标可拖动到任意位置</p>';
+                html += '<button class="btn" onclick="OC_APP.resetCirclePositions()" style="width:100%;">🔄 重置为默认布局</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 数据统计
+                var selfCount = 0;
+                var ocCount = 0;
+                var imageCount = 0;
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].isSelfSetting) {
+                        selfCount++;
+                    } else {
+                        ocCount++;
+                    }
+                    if (characters[i].images) {
+                        imageCount += characters[i].images.length;
+                    }
+                }
+                
+                html += '<div class="card" style="margin-bottom:20px;">';
+                html += '<h3 style="margin:0 0 15px 0;">📊 数据统计</h3>';
+                html += '<div style="margin-top:15px;">';
+                html += '<p style="margin:0 0 8px 0;">角色：' + characters.length + ' 个 (' + ocCount + ' OC + ' + selfCount + ' 自设)</p>';
+                html += '<p style="margin:0 0 8px 0;">世界观：' + worlds.length + ' 个</p>';
+                html += '<p style="margin:0 0 15px 0;">图片：' + imageCount + ' 张</p>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 数据管理
+                html += '<div class="card" style="margin-bottom:20px;">';
+                html += '<h3 style="margin:0 0 15px 0;">💾 数据管理</h3>';
+                html += '<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:15px;">';
+                html += '<button class="btn" onclick="OC_APP.exportAllData()">导出所有数据</button>';
+                html += '<button class="btn" onclick="OC_APP.importData()">导入数据</button>';
+                html += '<button class="btn btn-danger" onclick="OC_APP.clearAllData()">清空所有数据</button>';
+                html += '</div>';
+                html += '<p style="color:var(--gray); font-size:12px; margin-top:10px;">导出为JSON文件，可在新手机导入恢复</p>';
+                html += '</div>';
+                
+                // 应用自定义
+                html += '<div class="card" style="margin-bottom:20px;">';
+                html += '<h3 style="margin:0 0 15px 0;">🎨 应用自定义</h3>';
+                html += '<div style="margin-top:15px;">';
+                html += '<div class="form-group">';
+                html += '<label class="form-label">应用名称</label>';
+                html += '<div style="display:flex; gap:10px;">';
+                html += '<input type="text" id="appNameInput" class="form-input" value="' + this.name + '" style="flex:1;">';
+                html += '<button class="btn" onclick="OC_APP.changeAppName()">修改</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">主题设置</label>';
+                html += '<div style="display:flex; gap:10px;">';
+                html += '<button class="btn ' + (settings.theme !== 'dark' ? '' : 'btn-secondary') + '" ';
+                html += 'onclick="OC_APP.setTheme(\'light\')" style="flex:1;">🌞 浅色模式</button>';
+                html += '<button class="btn ' + (settings.theme === 'dark' ? '' : 'btn-secondary') + '" ';
+                html += 'onclick="OC_APP.setTheme(\'dark\')" style="flex:1;">🌙 深色模式</button>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 安装提示
+                if (!settings.installed) {
+                    html += '<div class="card">';
+                    html += '<h3 style="margin:0 0 15px 0;">📱 安装到桌面</h3>';
+                    html += '<div style="margin-top:15px;">';
+                    html += '<p style="margin:0 0 10px 0;">点击下方按钮安装到手机桌面：</p>';
+                    html += '<button id="installFromSettings" class="btn" onclick="OC_APP.installPWA()" style="width:100%;">📱 安装到桌面</button>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+                
+                container.innerHTML = html;
+            } catch(e) {
+                this.showError('加载设置页面失败: ' + e.message);
+            }
+        },
+        
+        setCircleSize: function(size) {
+            try {
+                var settings = this.dataStore.getSettings();
+                settings.circleSize = size;
+                this.dataStore.saveSettings(settings);
+                
+                document.body.className = 'size-' + size;
+                
+                var sizeNames = { small: '小', medium: '中', large: '大' };
+                this.showNotification('已切换到' + sizeNames[size] + '尺寸');
+                this.loadSettingsPage();
+            } catch(e) {
+                this.showError('设置圆形大小失败: ' + e.message);
+            }
+        },
+        
+        resetCirclePositions: function() {
+            try {
+                localStorage.setItem('oc_circle_positions', '{}');
+                this.showNotification('圆形位置已重置为默认布局');
+            } catch(e) {
+                this.showError('重置圆形位置失败: ' + e.message);
+            }
+        },
+        
+        setTheme: function(theme) {
+            try {
+                var settings = this.dataStore.getSettings();
+                settings.theme = theme;
+                this.dataStore.saveSettings(settings);
+                
+                if (theme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                }
+                
+                this.showNotification('主题已切换');
+            } catch(e) {
+                this.showError('切换主题失败: ' + e.message);
+            }
+        },
+        
+        changeAppName: function() {
+            try {
+                var newName = document.getElementById('appNameInput').value.trim();
+                if (!newName) {
+                    this.showNotification('请输入应用名称');
+                    return;
+                }
+                
+                localStorage.setItem('oc_app_name', newName);
+                this.name = newName;
+                document.getElementById('appTitle').textContent = newName;
+                
+                this.showNotification('应用名称已修改');
+                this.loadSettingsPage();
+            } catch(e) {
+                this.showError('修改应用名称失败: ' + e.message);
+            }
+        },
+        
+        exportAllData: function() {
+            try {
+                var data = this.dataStore.exportAllData();
+                if (!data) {
+                    this.showNotification('导出数据失败');
+                    return;
+                }
+                
+                var dataStr = JSON.stringify(data, null, 2);
+                var dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                var link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = '我的OC创作_备份_' + new Date().toISOString().slice(0, 10) + '.json';
+                link.click();
+                
+                setTimeout(function() {
+                    URL.revokeObjectURL(link.href);
+                }, 100);
+                
+                this.showNotification('数据已导出为JSON文件');
+            } catch(e) {
+                this.showError('导出数据失败: ' + e.message);
+            }
+        },
+        
+        importData: function() {
+            try {
+                var input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json,.ocdata';
+                
+                input.onchange = function(e) {
+                    var file = e.target.files[0];
+                    if (!file) return;
+                    
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            var data = JSON.parse(e.target.result);
+                            
+                            if (confirm('导入将覆盖现有数据，确定继续吗？')) {
+                                var success = OC_APP.dataStore.importData(data);
+                                if (success) {
+                                    alert('数据导入成功！页面将重新加载');
+                                    location.reload();
+                                } else {
+                                    alert('导入失败');
+                                }
+                            }
+                        } catch(error) {
+                            alert('导入失败：文件格式不正确');
+                        }
+                    };
+                    reader.readAsText(file);
+                };
+                
+                input.click();
+            } catch(e) {
+                this.showError('导入数据失败: ' + e.message);
+            }
+        },
+        
+        clearAllData: function() {
+            try {
+                if (confirm('确定要清空所有数据吗？此操作不可撤销！')) {
+                    localStorage.clear();
+                    alert('数据已清空，应用将重新启动');
+                    location.reload();
+                }
+            } catch(e) {
+                this.showError('清空数据失败: ' + e.message);
+            }
+        },
+        
+        // ========== 帮助页面 ==========
+        loadHelpPage: function() {
+            try {
+                var container = document.getElementById('helpPage');
+                
+                var html = '<div class="page-header">';
+                html += '<button class="btn back-btn" onclick="OC_APP.showPage(\'home\')">← 返回主页</button>';
+                html += '<h2 style="margin:0;">使用指南</h2>';
+                html += '</div>';
+                
+                html += '<div class="card">';
+                html += '<div style="display:flex; flex-direction:column; gap:25px;">';
+                
+                // 快速开始
+                html += '<div>';
+                html += '<h3 style="margin:0 0 15px 0;">🚀 快速开始</h3>';
+                html += '<div style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                html += '<ol style="margin:0; padding-left:20px;">';
+                html += '<li style="margin-bottom:8px;">点击"创作中心"创建第一个角色</li>';
+                html += '<li style="margin-bottom:8px;">为角色上传照片（高质量存储）</li>';
+                html += '<li style="margin-bottom:8px;">创建世界观并关联角色</li>';
+                html += '<li>在"关系图谱"中查看可视化关系</li>';
+                html += '</ol>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 原图管理
+                html += '<div>';
+                html += '<h3 style="margin:0 0 15px 0;">📁 原图文件夹管理</h3>';
+                html += '<div style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                html += '<p><strong>推荐文件夹路径：</strong></p>';
+                html += '<div class="folder-path" style="background:white; padding:10px 15px; border-radius:var(--radius); ';
+                html += 'font-family:monospace; margin:10px 0; border:2px dashed var(--primary);">内部存储/MyOC创作照片/</div>';
+                html += '<p style="color:var(--gray); font-size:12px; margin-top:5px;">如果没有这个文件夹，请在手机文件管理中创建</p>';
+                
+                html += '<p style="margin-top:15px;"><strong>工作流程：</strong></p>';
+                html += '<ol class="step-list" style="margin:15px 0 0 20px;">';
+                html += '<li style="margin-bottom:8px;">在OC应用中上传图片</li>';
+                html += '<li style="margin-bottom:8px;">点击查看图片 → 点击"下载原图"按钮</li>';
+                html += '<li style="margin-bottom:8px;">保存到"MyOC创作照片"文件夹</li>';
+                html += '<li style="margin-bottom:8px;">删除手机相册中的原图（保持相册整洁）</li>';
+                html += '<li>OC应用中保留高质量版本，原图在指定文件夹</li>';
+                html += '</ol>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 自设说明
+                html += '<div>';
+                html += '<h3 style="margin:0 0 15px 0;">⭐ 自设说明</h3>';
+                html += '<div style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                html += '<ul style="margin:0; padding-left:20px;">';
+                html += '<li style="margin-bottom:8px;"><strong>自设</strong>：代表创作者自己的形象，功能与OC完全相同</li>';
+                html += '<li style="margin-bottom:8px;">一个世界观只能有一个自设</li>';
+                html += '<li style="margin-bottom:8px;">自设可随时切换为OC，OC也可随时改为自设</li>';
+                html += '<li>在角色库中可筛选"仅自设"或"仅OC"</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 三星特别提示
+                html += '<div>';
+                html += '<h3 style="margin:0 0 15px 0;">📱 三星手机特别提示</h3>';
+                html += '<div style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                html += '<ul style="margin:0; padding-left:20px;">';
+                html += '<li style="margin-bottom:8px;"><strong>安装到桌面</strong>：在设置页面点击"安装到桌面"</li>';
+                html += '<li style="margin-bottom:8px;"><strong>主屏幕拖动</strong>：长按圆形图标可拖动到任意位置</li>';
+                html += '<li style="margin-bottom:8px;"><strong>相册清理</strong>：原图下载后，可在三星相册中删除原图</li>';
+                html += '<li><strong>文件管理</strong>：使用"我的文件"应用管理"MyOC创作照片"文件夹</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 数据安全
+                html += '<div>';
+                html += '<h3 style="margin:0 0 15px 0;">🔒 数据安全</h3>';
+                html += '<div style="background:var(--light); padding:15px; border-radius:var(--radius);">';
+                html += '<ul style="margin:0; padding-left:20px;">';
+                html += '<li style="margin-bottom:8px;">所有数据存储在手机本地，不会上传到网络</li>';
+                html += '<li style="margin-bottom:8px;">定期使用"设置→导出所有数据"备份</li>';
+                html += '<li style="margin-bottom:8px;">更换手机时，导出数据后在新手机导入</li>';
+                html += '<li>清空浏览器缓存会删除数据，请先备份</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '</div>';
+                
+                // 版本信息
+                html += '<div style="padding-top:20px; border-top:1px solid var(--light); text-align:center;">';
+                html += '<p style="color:var(--gray); margin:0; font-size:14px;">我的OC创作 v' + this.version + ' · 三星浏览器优化版</p>';
+                html += '<p style="color:var(--gray); margin:10px 0 0 0; font-size:12px;">完全离线 · 数据本地 · 可安装到桌面</p>';
+                html += '</div>';
+                
+                html += '</div></div>';
+                
+                container.innerHTML = html;
+            } catch(e) {
+                this.showError('加载帮助页面失败: ' + e.message);
+            }
+        },
+        
+        // ========== 角色表单功能 ==========
+        showCreateCharacterForm: function(presetWorldId, editCharacterId) {
+            try {
+                var worlds = this.dataStore.getWorlds();
+                var characters = this.dataStore.getCharacters();
+                var character = null;
+                
+                if (editCharacterId) {
+                    for (var i = 0; i < characters.length; i++) {
+                        if (characters[i].id === editCharacterId) {
+                            character = characters[i];
+                            break;
+                        }
+                    }
+                }
+                
+                var html = '<div style="padding:20px; max-width:500px;">';
+                html += '<h3 style="margin:0 0 20px 0;">' + (editCharacterId ? '编辑角色' : '创建角色') + '</h3>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">角色名称 *</label>';
+                html += '<input type="text" id="characterName" class="form-input" placeholder="例如：艾琳娜" required ';
+                html += 'value="' + (character ? character.name : '') + '">';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label" style="display:flex; align-items:center; gap:8px;">';
+                html += '<input type="checkbox" id="isSelfSetting" ' + (character && character.isSelfSetting ? 'checked' : '') + '>';
+                html += '这是一个自设角色（代表你自己的形象）';
+                html += '</label>';
+                html += '<p style="color:var(--gray); font-size:12px; margin:5px 0 0 0;">自设功能与OC相同，但一个世界观只能有一个自设</p>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">所属世界观（可选）</label>';
+                html += '<select id="characterWorld" class="form-select">';
+                html += '<option value="">选择世界观（可选）</option>';
+                for (var i = 0; i < worlds.length; i++) {
+                    var isSelected = (character && character.worldId === worlds[i].id) || presetWorldId === worlds[i].id;
+                    html += '<option value="' + worlds[i].id + '" ' + (isSelected ? 'selected' : '') + '>' + worlds[i].name + '</option>';
+                }
+                html += '</select>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">描述（可选）</label>';
+                html += '<textarea id="characterDescription" class="form-textarea" placeholder="描述这个角色的设定..." rows="3">';
+                html += (character ? character.description || '' : '') + '</textarea>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">标签（可选，用逗号分隔）</label>';
+                html += '<input type="text" id="characterTags" class="form-input" placeholder="例如：主角, 魔法师, 贵族" ';
+                html += 'value="' + (character && character.tags ? character.tags.join(', ') : '') + '">';
+                html += '</div>';
+                
+                html += '<div style="display:flex; gap:10px; margin-top:20px;">';
+                html += '<button class="btn btn-secondary" onclick="OC_APP.closeModal()" style="flex:1;">取消</button>';
+                html += '<button class="btn btn-success" onclick="OC_APP.saveCharacter(\'' + (editCharacterId || '') + '\')" style="flex:1;">';
+                html += (editCharacterId ? '更新角色' : '保存角色') + '</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                this.showModal(html);
+            } catch(e) {
+                this.showError('显示创建角色表单失败: ' + e.message);
+            }
+        },
+        
+        showEditCharacterForm: function(characterId) {
+            this.showCreateCharacterForm(null, characterId);
+        },
+        
+        saveCharacter: function(editCharacterId) {
+            try {
+                var nameInput = document.getElementById('characterName');
+                if (!nameInput || !nameInput.value.trim()) {
+                    this.showNotification('请输入角色名称');
+                    return;
+                }
+                
+                var isSelfSetting = document.getElementById('isSelfSetting').checked;
+                var worldId = document.getElementById('characterWorld').value || '';
+                var description = document.getElementById('characterDescription').value.trim() || '';
+                var tagsInput = document.getElementById('characterTags').value.trim() || '';
+                var tags = tagsInput ? tagsInput.split(',').map(function(t) { return t.trim(); }).filter(function(t) { return t; }) : [];
+                
+                // 如果这是自设，检查世界观唯一性
+                if (isSelfSetting && worldId) {
+                    var existingSelf = this.dataStore.getSelfSettingByWorld(worldId);
+                    if (existingSelf && existingSelf.id !== editCharacterId) {
+                        this.showNotification('世界观中已有自设"' + existingSelf.name + '"，一个世界观只能有一个自设');
+                        return;
+                    }
+                }
+                
+                // 获取世界观名称
+                var worldName = '';
+                if (worldId) {
+                    var worlds = this.dataStore.getWorlds();
+                    for (var i = 0; i < worlds.length; i++) {
+                        if (worlds[i].id === worldId) {
+                            worldName = worlds[i].name;
+                            break;
+                        }
+                    }
+                }
+                
+                var character;
+                if (editCharacterId) {
+                    // 编辑现有角色
+                    var characters = this.dataStore.getCharacters();
+                    for (var i = 0; i < characters.length; i++) {
+                        if (characters[i].id === editCharacterId) {
+                            character = characters[i];
+                            break;
+                        }
+                    }
+                    
+                    if (!character) return;
+                    
+                    character.name = nameInput.value.trim();
+                    character.isSelfSetting = isSelfSetting;
+                    character.worldId = worldId || null;
+                    character.worldName = worldName;
+                    character.description = description;
+                    character.tags = tags;
+                    character.updatedAt = new Date().toISOString();
+                } else {
+                    // 创建新角色
+                    character = {
+                        name: nameInput.value.trim(),
+                        isSelfSetting: isSelfSetting,
+                        worldId: worldId || null,
+                        worldName: worldName,
+                        description: description,
+                        tags: tags,
+                        images: [],
+                        inspirations: [],
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString()
+                    };
+                }
+                
+                var savedCharacter = this.dataStore.saveCharacter(character);
+                if (savedCharacter) {
+                    this.closeModal();
+                    this.showNotification(editCharacterId ? '角色更新成功' : '角色创建成功');
+                    this.showCharacterDetail(savedCharacter.id);
+                } else {
+                    this.showNotification('保存失败，请重试');
+                }
+            } catch(e) {
+                this.showError('保存角色失败: ' + e.message);
+            }
+        },
+        
+        // ========== 世界观表单功能 ==========
+        showCreateWorldForm: function(editWorldId) {
+            try {
+                var worlds = this.dataStore.getWorlds();
+                var world = null;
+                
+                if (editWorldId) {
+                    for (var i = 0; i < worlds.length; i++) {
+                        if (worlds[i].id === editWorldId) {
+                            world = worlds[i];
+                            break;
+                        }
+                    }
+                }
+                
+                var html = '<div style="padding:20px; max-width:500px;">';
+                html += '<h3 style="margin:0 0 20px 0;">' + (editWorldId ? '编辑世界观' : '创建世界观') + '</h3>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">世界观名称 *</label>';
+                html += '<input type="text" id="worldName" class="form-input" placeholder="例如：星辉王国" required ';
+                html += 'value="' + (world ? world.name : '') + '">';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">描述（可选）</label>';
+                html += '<textarea id="worldDescription" class="form-textarea" placeholder="描述这个世界观的设定..." rows="3">';
+                html += (world ? world.description || '' : '') + '</textarea>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">标签（可选，用逗号分隔）</label>';
+                html += '<input type="text" id="worldTags" class="form-input" placeholder="例如：奇幻, 王国, 魔法" ';
+                html += 'value="' + (world && world.tags ? world.tags.join(', ') : '') + '">';
+                html += '</div>';
+                
+                html += '<div style="display:flex; gap:10px; margin-top:20px;">';
+                html += '<button class="btn btn-secondary" onclick="OC_APP.closeModal()" style="flex:1;">取消</button>';
+                html += '<button class="btn btn-success" onclick="OC_APP.saveWorld(\'' + (editWorldId || '') + '\')" style="flex:1;">';
+                html += (editWorldId ? '更新世界观' : '保存世界观') + '</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                this.showModal(html);
+            } catch(e) {
+                this.showError('显示创建世界观表单失败: ' + e.message);
+            }
+        },
+        
+        showEditWorldForm: function(worldId) {
+            this.showCreateWorldForm(worldId);
+        },
+        
+        saveWorld: function(editWorldId) {
+            try {
+                var nameInput = document.getElementById('worldName');
+                if (!nameInput || !nameInput.value.trim()) {
+                    this.showNotification('请输入世界观名称');
+                    return;
+                }
+                
+                var description = document.getElementById('worldDescription').value.trim() || '';
+                var tagsInput = document.getElementById('worldTags').value.trim() || '';
+                var tags = tagsInput ? tagsInput.split(',').map(function(t) { return t.trim(); }).filter(function(t) { return t; }) : [];
+                
+                var world;
+                if (editWorldId) {
+                    // 编辑现有世界观
+                    var worlds = this.dataStore.getWorlds();
+                    for (var i = 0; i < worlds.length; i++) {
+                        if (worlds[i].id === editWorldId) {
+                            world = worlds[i];
+                            break;
+                        }
+                    }
+                    
+                    if (!world) return;
+                    
+                    world.name = nameInput.value.trim();
+                    world.description = description;
+                    world.tags = tags;
+                    world.updatedAt = new Date().toISOString();
+                } else {
+                    // 创建新世界观
+                    world = {
+                        name: nameInput.value.trim(),
+                        description: description,
+                        tags: tags,
+                        coverImage: null,
+                        createdAt: new Date().toISOString()
+                    };
+                }
+                
+                var savedWorld = this.dataStore.saveWorld(world);
+                if (savedWorld) {
+                    this.closeModal();
+                    this.showNotification(editWorldId ? '世界观更新成功' : '世界观创建成功');
+                    this.showWorldDetail(savedWorld.id);
+                } else {
+                    this.showNotification('保存失败，请重试');
+                }
+            } catch(e) {
+                this.showError('保存世界观失败: ' + e.message);
+            }
+        },
+        
+        // ========== 照片功能 ==========
+        addCharacterPhotos: function(characterId) {
+            try {
+                var characters = this.dataStore.getCharacters();
+                var character = null;
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].id === characterId) {
+                        character = characters[i];
+                        break;
+                    }
+                }
+                
+                if (!character) return;
+                
+                var html = '<div style="padding:20px; max-width:500px;">';
+                html += '<h3 style="margin:0 0 20px 0;">添加照片到 ' + character.name + '</h3>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">选择照片</label>';
+                html += '<div style="border:3px dashed var(--light); border-radius:var(--radius); padding:30px; ';
+                html += 'text-align:center; cursor:pointer; background:white;" onclick="document.getElementById(\'photoInput\').click()" id="dropZone">';
+                html += '<div style="font-size:48px; color:var(--primary); margin-bottom:15px;">📷</div>';
+                html += '<p style="color:var(--gray); margin-bottom:10px;">点击选择照片</p>';
+                html += '<p style="font-size:12px; color:var(--gray);">支持JPG、PNG格式</p>';
+                html += '</div>';
+                html += '<input type="file" id="photoInput" accept="image/*" multiple style="display:none;" ';
+                html += 'onchange="OC_APP.handlePhotoSelect(\'' + characterId + '\')">';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">照片类型</label>';
+                html += '<div style="display:flex; gap:15px;">';
+                html += '<label style="flex:1;"><input type="radio" name="photoType" value="personal" checked style="margin-right:8px;">👤 个人照</label>';
+                html += '<label style="flex:1;"><input type="radio" name="photoType" value="story" style="margin-right:8px;">👨‍👩‍👧‍👦 故事照</label>';
+                html += '</div>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">照片描述（可选）</label>';
+                html += '<input type="text" id="photoDescription" class="form-input" placeholder="描述这张照片...">';
+                html += '</div>';
+                
+                html += '<div class="form-group" style="display:flex; align-items:center; gap:10px;">';
+                html += '<input type="checkbox" id="setAsCover">';
+                html += '<label for="setAsCover" style="margin:0;">将第一张设为角色封面</label>';
+                html += '</div>';
+                
+                html += '<div id="photoPreviews" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; ';
+                html += 'margin:20px 0; max-height:200px; overflow-y:auto;"></div>';
+                
+                html += '<div style="display:flex; gap:10px; margin-top:20px;">';
+                html += '<button class="btn btn-secondary" onclick="OC_APP.closeModal()" style="flex:1;">取消</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                this.showModal(html);
+            } catch(e) {
+                this.showError('显示添加照片表单失败: ' + e.message);
+            }
+        },
+        
+        handlePhotoSelect: function(characterId) {
+            try {
+                var fileInput = document.getElementById('photoInput');
+                if (!fileInput.files || fileInput.files.length === 0) return;
+                
+                var files = fileInput.files;
+                var character = null;
+                var characters = this.dataStore.getCharacters();
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].id === characterId) {
+                        character = characters[i];
+                        break;
+                    }
+                }
+                
+                if (!character) return;
+                
+                this.showLoading('正在处理照片...');
+                
+                var reader = new FileReader();
+                var file = files[0];
+                
+                reader.onload = function(e) {
+                    try {
+                        if (!character.images) character.images = [];
+                        
+                        var photoType = document.querySelector('input[name="photoType"]:checked').value;
+                        var description = document.getElementById('photoDescription').value.trim();
+                        var setAsCover = document.getElementById('setAsCover').checked;
+                        
+                        // 如果需要设为封面，先清除现有封面
+                        if (setAsCover) {
+                            for (var i = 0; i < character.images.length; i++) {
+                                character.images[i].isCover = false;
+                            }
+                        }
+                        
+                        var newImage = {
+                            id: 'img_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                            data: e.target.result,
+                            type: photoType,
+                            description: description,
+                            isCover: setAsCover,
+                            uploadedAt: new Date().toISOString(),
+                            originalName: file.name
+                        };
+                        
+                        character.images.push(newImage);
+                        OC_APP.dataStore.saveCharacter(character);
+                        
+                        OC_APP.hideLoading();
+                        OC_APP.closeModal();
+                        OC_APP.showNotification('照片添加成功！');
+                        OC_APP.showCharacterDetail(characterId);
+                    } catch(e) {
+                        OC_APP.hideLoading();
+                        OC_APP.showError('处理照片失败: ' + e.message);
+                    }
+                };
+                
+                reader.onerror = function() {
+                    OC_APP.hideLoading();
+                    OC_APP.showNotification('读取文件失败');
+                };
+                
+                reader.readAsDataURL(file);
+            } catch(e) {
+                this.hideLoading();
+                this.showError('选择照片失败: ' + e.message);
+            }
+        },
+        
+        showPhotoViewer: function(characterId, imageIndex) {
+            try {
+                var characters = this.dataStore.getCharacters();
+                var character = null;
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].id === characterId) {
+                        character = characters[i];
+                        break;
+                    }
+                }
+                
+                if (!character || !character.images || !character.images[imageIndex]) return;
+                
+                var image = character.images[imageIndex];
+                var totalImages = character.images.length;
+                
+                var html = '<div style="position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.95); ';
+                html += 'z-index:2000; display:flex; flex-direction:column;">';
+                html += '<div style="padding:20px; display:flex; justify-content:space-between; align-items:center; color:white;">';
+                html += '<span>' + (imageIndex + 1) + ' / ' + totalImages + '</span>';
+                html += '<div style="display:flex; gap:15px; align-items:center;">';
+                html += '<button onclick="OC_APP.downloadOriginalImage(\'' + image.data + '\', \'' + characterId + '\')" ';
+                html += 'style="background:rgba(255,255,255,0.2); border:none; color:white; padding:8px 15px; ';
+                html += 'border-radius:var(--radius); cursor:pointer; font-size:14px;">⬇️ 下载原图</button>';
+                html += '<button onclick="OC_APP.closePhotoViewer()" style="background:none; border:none; color:white; ';
+                html += 'font-size:24px; cursor:pointer;">×</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                html += '<div style="flex:1; display:flex; align-items:center; justify-content:center;">';
+                html += '<img id="viewerImage" src="' + image.data + '" style="max-width:90%; max-height:70vh; border-radius:8px;">';
+                html += '</div>';
+                
+                if (totalImages > 1) {
+                    html += '<div style="position:absolute; top:50%; left:20px; right:20px; ';
+                    html += 'display:flex; justify-content:space-between; transform:translateY(-50%);">';
+                    html += '<button onclick="OC_APP.navigatePhoto(-1)" style="background:rgba(255,255,255,0.2); ';
+                    html += 'border:none; color:white; width:40px; height:40px; border-radius:50%; font-size:20px; ';
+                    html += 'cursor:pointer; ' + (imageIndex === 0 ? 'opacity:0.3;' : '') + '">←</button>';
+                    html += '<button onclick="OC_APP.navigatePhoto(1)" style="background:rgba(255,255,255,0.2); ';
+                    html += 'border:none; color:white; width:40px; height:40px; border-radius:50%; font-size:20px; ';
+                    html += 'cursor:pointer; ' + (imageIndex === totalImages - 1 ? 'opacity:0.3;' : '') + '">→</button>';
+                    html += '</div>';
+                }
+                
+                html += '<div style="padding:20px; color:white; text-align:center; border-top:1px solid rgba(255,255,255,0.1);">';
+                html += '<div style="margin-bottom:10px;">';
+                html += '<span style="background:rgba(255,255,255,0.2); padding:4px 12px; border-radius:20px; font-size:12px;">';
+                html += (image.type === 'personal' ? '👤 个人照' : '👨‍👩‍👧‍👦 故事照') + '</span>';
+                if (image.isCover) {
+                    html += '<span style="background:gold; color:black; padding:4px 12px; border-radius:20px; ';
+                    html += 'font-size:12px; margin-left:8px;">封面图</span>';
+                }
+                html += '</div>';
+                html += '<p style="margin:0; opacity:0.8; font-size:14px;">' + (image.description || '无描述') + '</p>';
+                html += '</div>';
+                html += '</div>';
+                
+                var viewer = document.createElement('div');
+                viewer.innerHTML = html;
+                viewer.id = 'photoViewer';
+                document.body.appendChild(viewer);
+                
+                // 保存查看器状态
+                window.photoViewerState = {
+                    characterId: characterId,
+                    imageIndex: imageIndex,
+                    totalImages: totalImages
+                };
+            } catch(e) {
+                this.showError('显示照片查看器失败: ' + e.message);
+            }
+        },
+        
+        navigatePhoto: function(direction) {
+            try {
+                if (!window.photoViewerState) return;
+                
+                var newIndex = window.photoViewerState.imageIndex + direction;
+                if (newIndex < 0) newIndex = window.photoViewerState.totalImages - 1;
+                if (newIndex >= window.photoViewerState.totalImages) newIndex = 0;
+                
+                window.photoViewerState.imageIndex = newIndex;
+                this.closePhotoViewer();
+                this.showPhotoViewer(window.photoViewerState.characterId, newIndex);
+            } catch(e) {
+                this.showError('切换照片失败: ' + e.message);
+            }
+        },
+        
+        closePhotoViewer: function() {
+            try {
+                var viewer = document.getElementById('photoViewer');
+                if (viewer) {
+                    viewer.parentNode.removeChild(viewer);
+                }
+                window.photoViewerState = null;
+            } catch(e) {
+                this.showError('关闭照片查看器失败: ' + e.message);
+            }
+        },
+        
+        downloadOriginalImage: function(base64Data, characterId) {
+            try {
+                var characters = this.dataStore.getCharacters();
+                var characterName = 'OC角色';
+                for (var i = 0; i < characters.length; i++) {
+                    if (characters[i].id === characterId) {
+                        characterName = characters[i].name;
+                        break;
+                    }
+                }
+                
+                var filename = characterName + '_' + new Date().toISOString().slice(0, 10) + '.jpg';
+                
+                // 转换为Blob
+                var byteString = atob(base64Data.split(',')[1]);
+                var mimeString = base64Data.split(',')[0].split(':')[1].split(';')[0];
+                var ab = new ArrayBuffer(byteString.length);
+                var ia = new Uint8Array(ab);
+                for (var i = 0; i < byteString.length; i++) {
+                    ia[i] = byteString.charCodeAt(i);
+                }
+                var blob = new Blob([ab], { type: mimeString });
+                var url = URL.createObjectURL(blob);
+                
+                var a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                setTimeout(function() {
+                    URL.revokeObjectURL(url);
+                }, 100);
+                
+                this.showNotification('下载开始，请检查下载文件夹');
+            } catch(e) {
+                this.showError('下载图片失败: ' + e.message);
+            }
+        },
+        
+        // ========== 灵感功能 ==========
+        loadCharacterInspirations: function(character) {
+            try {
+                var container = document.getElementById('characterTabContent');
+                var inspirations = character.inspirations || [];
+                
+                if (inspirations.length === 0) {
+                    container.innerHTML = '<div style="text-align:center; padding:40px; color:var(--gray);">' +
+                                         '<p>还没有灵感记录</p>' +
+                                         '<button class="btn" onclick="OC_APP.showInspirationForm(\'' + character.id + '\')">记录第一个灵感</button>' +
+                                         '</div>';
+                    return;
+                }
+                
+                var html = '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">';
+                html += '<h4 style="margin:0;">灵感记录 (' + inspirations.length + ')</h4>';
+                html += '<button class="btn" onclick="OC_APP.showInspirationForm(\'' + character.id + '\')">+ 新灵感</button>';
+                html += '</div>';
+                
+                html += '<div style="display:flex; flex-direction:column; gap:15px;">';
+                for (var i = 0; i < inspirations.length; i++) {
+                    var insp = inspirations[i];
+                    html += '<div style="background:var(--light); border-radius:var(--radius); padding:15px; border-left:4px solid var(--primary);">';
+                    html += '<div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">';
+                    html += '<h5 style="margin:0; color:var(--dark);">' + (insp.title || '未命名灵感') + '</h5>';
+                    html += '<span style="color:var(--gray); font-size:12px;">' + 
+                            new Date(insp.createdAt).toLocaleDateString('zh-CN') + '</span>';
+                    html += '</div>';
+                    html += '<p style="margin:0 0 10px 0; line-height:1.5;">' + insp.content + '</p>';
+                    if (insp.tags && insp.tags.length > 0) {
+                        html += '<div style="display:flex; flex-wrap:wrap; gap:5px;">';
+                        for (var j = 0; j < insp.tags.length; j++) {
+                            html += '<span style="background:rgba(135, 206, 235, 0.2); color:var(--primary); ';
+                            html += 'padding:2px 8px; border-radius:10px; font-size:11px;">' + insp.tags[j] + '</span>';
+                        }
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                }
+                html += '</div>';
+                
+                container.innerHTML = html;
+            } catch(e) {
+                this.showError('加载灵感记录失败: ' + e.message);
+            }
+        },
+        
+        showCreateInspiration: function() {
+            this.showInspirationForm();
+        },
+        
+        showInspirationForm: function(characterId) {
+            try {
+                var characters = this.dataStore.getCharacters();
+                
+                var html = '<div style="padding:20px; max-width:500px;">';
+                html += '<h3 style="margin:0 0 20px 0;">记录灵感</h3>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">关联角色（可选）</label>';
+                html += '<select id="inspirationCharacter" class="form-select">';
+                html += '<option value="">选择角色（可选）</option>';
+                for (var i = 0; i < characters.length; i++) {
+                    html += '<option value="' + characters[i].id + '" ' + 
+                            (characterId === characters[i].id ? 'selected' : '') + '>' + characters[i].name + '</option>';
+                }
+                html += '</select>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">灵感标题</label>';
+                html += '<input type="text" id="inspirationTitle" class="form-input" placeholder="例如：新服装设计想法">';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">灵感内容 *</label>';
+                html += '<textarea id="inspirationContent" class="form-textarea" placeholder="详细描述你的灵感..." rows="6" required></textarea>';
+                html += '</div>';
+                
+                html += '<div class="form-group">';
+                html += '<label class="form-label">标签（可选）</label>';
+                html += '<input type="text" id="inspirationTags" class="form-input" placeholder="例如：服装设计, 性格补充">';
+                html += '</div>';
+                
+                html += '<div style="display:flex; gap:10px; margin-top:20px;">';
+                html += '<button class="btn btn-secondary" onclick="OC_APP.closeModal()" style="flex:1;">取消</button>';
+                html += '<button class="btn btn-success" onclick="OC_APP.saveInspiration()" style="flex:1;">保存灵感</button>';
+                html += '</div>';
+                html += '</div>';
+                
+                this.showModal(html);
+            } catch(e) {
+                this.showError('显示灵感表单失败: ' + e.message);
+            }
+        },
+        
+        saveInspiration: function() {
+            try {
+                var content = document.getElementById('inspirationContent').value.trim();
+                if (!content) {
+                    this.showNotification('请输入灵感内容');
+                    return;
+                }
+                
+                var title = document.getElementById('inspirationTitle').value.trim() || '未命名灵感';
+                var characterId = document.getElementById('inspirationCharacter').value || '';
+                var tagsInput = document.getElementById('inspirationTags').value.trim() || '';
+                var tags = tagsInput ? tagsInput.split(',').map(function(t) { return t.trim(); }).filter(function(t) { return t; }) : [];
+                
+                var inspiration = {
+                    id: 'insp_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    title: title,
+                    content: content,
+                    tags: tags,
+                    characterId: characterId || null,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // 如果关联了角色，保存到角色数据中
+                if (characterId) {
+                    var character = null;
+                    var characters = this.dataStore.getCharacters();
+                    for (var i = 0; i < characters.length; i++) {
+                        if (characters[i].id === characterId) {
+                            character = characters[i];
+                            break;
+                        }
+                    }
+                    
+                    if (character) {
+                        if (!character.inspirations) character.inspirations = [];
+                        character.inspirations.push(inspiration);
+                        this.dataStore.saveCharacter(character);
+                    }
+                } else {
+                    // 独立灵感保存到全局
+                    var inspirations = JSON.parse(localStorage.getItem('oc_inspirations') || '[]');
+                    inspirations.push(inspiration);
+                    localStorage.setItem('oc_inspirations', JSON.stringify(inspirations));
+                }
+                
+                this.closeModal();
+                this.showNotification('灵感保存成功');
+                
+                // 如果有关联角色，刷新该角色的详情页
+                if (characterId && this.currentPage === 'characters') {
+                    this.showCharacterDetail(characterId);
+                }
+            } catch(e) {
+                this.showError('保存灵感失败: ' + e.message);
+            }
+        },
+        
+        // ========== 删除确认功能 ==========
+        deleteCharacterConfirm: function(id) {
+            try {
+                if (confirm('确定要删除这个角色吗？此操作不可撤销！')) {
+                    var success = this.dataStore.deleteCharacter(id);
+                    if (success) {
+                        this.showNotification('角色已删除');
+                        this.loadCharactersPage();
+                    } else {
+                        this.showNotification('删除失败，请重试');
+                    }
+                }
+            } catch(e) {
+                this.showError('删除角色失败: ' + e.message);
+            }
+        },
+        
+        deleteWorldConfirm: function(id) {
+            try {
+                if (confirm('确定要删除这个世界观吗？关联的角色将变为独立角色。')) {
+                    var success = this.dataStore.deleteWorld(id);
+                    if (success) {
+                        this.showNotification('世界观已删除');
+                        this.loadWorldsPage();
+                    } else {
+                        this.showNotification('删除失败，请重试');
+                    }
+                }
+            } catch(e) {
+                this.showError('删除世界观失败: ' + e.message);
+            }
+        },
+        
+        // ========== 工具函数 ==========
+        showModal: function(content) {
+            try {
+                var modal = document.getElementById('globalModal');
+                var contentDiv = modal.querySelector('.modal-content');
+                contentDiv.innerHTML = content;
+                modal.style.display = 'flex';
+            } catch(e) {
+                this.showError('显示模态框失败: ' + e.message);
+            }
+        },
+        
+        closeModal: function() {
+            try {
+                var modal = document.getElementById('globalModal');
+                modal.style.display = 'none';
+            } catch(e) {
+                this.showError('关闭模态框失败: ' + e.message);
+            }
+        },
+        
+        showLoading: function(text) {
+            try {
+                var overlay = document.getElementById('loadingOverlay');
+                var textElem = document.getElementById('loadingText');
+                if (textElem) textElem.textContent = text || '加载中...';
+                if (overlay) overlay.style.display = 'flex';
+            } catch(e) {
+                console.error('显示加载失败:', e);
+            }
+        },
+        
+        hideLoading: function() {
+            try {
+                var overlay = document.getElementById('loadingOverlay');
+                if (overlay) overlay.style.display = 'none';
+            } catch(e) {
+                console.error('隐藏加载失败:', e);
+            }
+        },
+        
+        showNotification: function(message) {
+            try {
+                alert(message);
+            } catch(e) {
+                console.error('显示通知失败:', e);
+            }
+        },
+        
+        showError: function(message) {
+            try {
+                console.error('[OC错误]', message);
+                
+                // 显示错误区域
+                var errorLog = document.getElementById('errorLog');
+                if (!errorLog) {
+                    errorLog = document.createElement('div');
+                    errorLog.id = 'errorLog';
+                    errorLog.style.cssText = 'position:fixed; top:10px; right:10px; background:white; ' +
+                                            'padding:10px; border-radius:8px; max-width:300px; max-height:200px; ' +
+                                            'overflow:auto; z-index:9999; border:2px solid var(--danger);';
+                    document.body.appendChild(errorLog);
+                }
+                
+                errorLog.style.display = 'block';
+                errorLog.innerHTML += '<div style="color:red; font-size:12px; margin:2px 0;">' + 
+                                     new Date().toLocaleTimeString() + ': ' + message + '</div>';
+                errorLog.scrollTop = errorLog.scrollHeight;
+                
+                // 3秒后自动隐藏
+                setTimeout(function() {
+                    errorLog.style.display = 'none';
+                }, 3000);
+            } catch(e) {
+                console.error('显示错误失败:', e);
+            }
+        },
+        
+        loadSettings: function() {
+            try {
+                var settings = this.dataStore.getSettings();
+                var savedSize = settings.circleSize || 'medium';
+                document.body.className = 'size-' + savedSize;
+                
+                if (settings.theme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                }
+            } catch(e) {
+                this.showError('加载设置失败: ' + e.message);
+            }
+        },
+        
+        initPWA: function() {
+            try {
+                // PWA manifest
+                var manifest = {
+                    "name": this.name,
+                    "short_name": "OC创作",
+                    "start_url": ".",
+                    "display": "standalone",
+                    "background_color": this.themeColor,
+                    "theme_color": this.themeColor,
+                    "icons": [
+                        {
+                            "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMzYiIGZpbGw9IiM4N0NFZUIiLz4KPHBhdGggZD0iTTk2IDQ0TDE0NCA5Mkg0OEw5NiA0NFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik04MCAxMjhDODAgMTQxLjI1NSA5MC43NDUxIDE1MiAxMDQgMTUyQzExNy4yNTUgMTUyIDEyOCAxNDEuMjU1IDEyOCAxMjhDMTI4IDExNC43NDUgMTE3LjI1NSAxMDQgMTA0IDEwNEM5MC43NDUxIDEwNCA4MCAxMTQuNzQ1IDgwIDEyOFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=",
+                            "sizes": "192x192",
+                            "type": "image/svg+xml"
+                        }
+                    ]
+                };
+                
+                var manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+                var manifestURL = URL.createObjectURL(manifestBlob);
+                
+                var manifestElement = document.createElement('link');
+                manifestElement.rel = 'manifest';
+                manifestElement.href = manifestURL;
+                document.head.appendChild(manifestElement);
+                
+                // 安装提示
+                window.addEventListener('beforeinstallprompt', function(e) {
+                    e.preventDefault();
+                    window.deferredPrompt = e;
+                    var installBtn = document.getElementById('installBtn');
+                    if (installBtn) {
+                        installBtn.style.display = 'inline-block';
+                    }
+                });
+                
+                console.log('✅ PWA初始化完成');
+            } catch(e) {
+                this.showError('PWA初始化失败: ' + e.message);
+            }
+        },
+        
+        installPWA: function() {
+            try {
+                if (window.deferredPrompt) {
+                    window.deferredPrompt.prompt();
+                    window.deferredPrompt.userChoice.then(function(choiceResult) {
+                        if (choiceResult.outcome === 'accepted') {
+                            var settings = OC_APP.dataStore.getSettings();
+                            settings.installed = true;
+                            OC_APP.dataStore.saveSettings(settings);
+                            document.getElementById('installBtn').style.display = 'none';
+                            OC_APP.showNotification('已添加到主屏幕');
+                        }
+                        window.deferredPrompt = null;
+                    });
+                } else {
+                    this.showNotification('请在浏览器菜单中选择"添加到主屏幕"');
+                }
+            } catch(e) {
+                this.showError('安装PWA失败: ' + e.message);
+            }
+        }
+    };
+    
+    // ============================================
+    // 功能插槽区域 - 预留3个扩展功能
+    // ============================================
+    
+    /*
+    插槽1: 批量导入角色
+    功能说明: 从CSV或JSON文件批量导入角色数据
+    实现思路:
+    1. 添加"批量导入"按钮到角色库页面
+    2. 支持CSV格式: 名称,描述,标签,世界观
+    3. 支持JSON格式: 标准角色数据结构
+    4. 导入前预览和确认
+    5. 错误处理和部分成功提示
+    
+    OC_APP.addBatchImport = function() {
+        // 实现代码
+    }
+    */
+    
+    /*
+    插槽2: 角色关系编辑
+    功能说明: 可视化编辑角色之间的关系
+    实现思路:
+    1. 在角色详情页添加"关系编辑"标签
+    2. 拖拽式界面连接角色
+    3. 支持多种关系类型: 朋友,家人,敌人,恋人等
+    4. 关系强度和描述
+    5. 在关系图谱中显示自定义关系
+    
+    OC_APP.editCharacterRelationships = function(characterId) {
+        // 实现代码
+    }
+    */
+    
+    /*
+    插槽3: 创作时间线
+    功能说明: 按时间线展示创作历程
+    实现思路:
+    1. 添加"时间线"页面到主菜单
+    2. 按时间顺序展示所有创作记录
+    3. 支持筛选: 角色创建,世界观创建,灵感记录,图片上传
+    4. 时间线视图和列表视图切换
+    5. 导出创作历程报告
+    
+    OC_APP.loadTimelinePage = function() {
+        // 实现代码
+    }
+    */
+    
+    // ============================================
+    // 全局错误处理
+    // ============================================
+    
+    window.onerror = function(message, source, lineno, colno, error) {
+        var errorMsg = '错误: ' + message + ' (行: ' + lineno + ')';
+        console.error(errorMsg);
+        
+        if (window.OC_APP) {
+            OC_APP.showError(errorMsg);
+        }
+        
+        return true;
+    };
+    
+    window.addEventListener('unhandledrejection', function(event) {
+        console.error('未处理的Promise错误:', event.reason);
+        if (window.OC_APP) {
+            OC_APP.showError('未处理的Promise错误: ' + event.reason);
+        }
+    });
+    
+    // 暴露全局对象
+    window.OC_APP = OC_APP;
+    
+    console.log('✅ OC应用代码加载完成');
+    </script>
+</body>
+</html>
