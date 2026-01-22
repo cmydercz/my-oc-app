@@ -1,0 +1,56 @@
+name: Build Web App APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'App version'
+        required: false
+        default: '1.0'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Create web app package
+      run: |
+        # 创建ZIP包供APK转换
+        echo "创建网页应用包..."
+        zip -r web-app-package.zip . -x ".git/*" ".github/*"
+        echo "包已创建: web-app-package.zip"
+        
+        # 创建使用说明
+        cat > README-APK.txt << 'EOF'
+        ==================================
+        OC创作助手 - APK生成说明
+        ==================================
+        
+        请使用以下在线工具将ZIP转为APK：
+        
+        1. 访问：https://web2apk.net
+        2. 选择 "Upload Files"
+        3. 上传 web-app-package.zip
+        4. 设置应用信息：
+           - App Name: OC创作助手
+           - Package: com.cmyder.ocapp
+        5. 点击生成APK
+        6. 下载并安装到手机
+        
+        或使用其他工具：
+        - https://app.gz-dadi.com
+        - https://www.apkonline.cn
+        ==================================
+        EOF
+    
+    - name: Upload package
+      uses: actions/upload-artifact@v3
+      with:
+        name: oc-app-package
+        path: |
+          web-app-package.zip
+          README-APK.txt
+        retention-days: 7
